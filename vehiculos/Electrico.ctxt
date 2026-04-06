@@ -1,0 +1,6 @@
+#BlueJ class context
+comment0.target=Electrico
+comment0.text=\n\ Write\ a\ description\ of\ class\ Electrico\ here.\n\n\ @author\ ffraga15\n\ @version\ 1.0\n
+comment1.params=cilindarda\ potencia\ numeroCilindros
+comment1.target=Electrico(double,\ double,\ int)
+numComments=2

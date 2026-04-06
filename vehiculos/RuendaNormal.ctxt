@@ -1,0 +1,6 @@
+#BlueJ class context
+comment0.target=RuendaNormal
+comment0.text=\n\ Write\ a\ description\ of\ class\ RuendaNormal\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment1.params=ancho\ diametroLlantaPulgadas\ indiceCargaKg\ codigoVelocidadKmH
+comment1.target=RuendaNormal(int,\ int,\ int,\ int)
+numComments=2

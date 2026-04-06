@@ -1,0 +1,12 @@
+#BlueJ class context
+comment0.target=Robot
+comment0.text=\n\ Write\ a\ description\ of\ class\ Robots\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment1.params=tipoRobot
+comment1.target=Robot(TipoRobot)
+comment2.params=vehiculo
+comment2.target=void\ ensamblarComponente(vehiculos.Vehiculo)
+comment3.params=operarioAsignado
+comment3.target=void\ setOperario(trabajadores.Operario)
+comment4.params=
+comment4.target=trabajadores.Operario\ extraerOperario()
+numComments=5

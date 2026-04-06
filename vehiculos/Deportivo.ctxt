@@ -1,0 +1,6 @@
+#BlueJ class context
+comment0.target=Deportivo
+comment0.text=\n\ Write\ a\ description\ of\ class\ Deportivo\ here.\n\n\ @author\ ffraga15\n\ @version\ 1.0\n
+comment1.params=numeroPlazas\ peso\ pesoMaximo\ color
+comment1.target=Deportivo(int,\ double,\ double,\ java.lang.String)
+numComments=2

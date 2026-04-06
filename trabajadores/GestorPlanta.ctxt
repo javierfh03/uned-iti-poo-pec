@@ -1,0 +1,8 @@
+#BlueJ class context
+comment0.target=GestorPlanta
+comment0.text=\n\ Write\ a\ description\ of\ class\ GestorPlanta\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment1.params=nombre\ apellidos\ dni\ direccion\ numeroSeguridadSocial\ salario\ fechaIngreso
+comment1.target=GestorPlanta(java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ double,\ java.time.LocalDate)
+comment2.params=cadenaMontaje\ vehiculo
+comment2.target=void\ establecerVehiculoEnCadenaDEMontaje(montaje.CadenaMontaje,\ vehiculos.Vehiculo)
+numComments=3

@@ -1,0 +1,10 @@
+#BlueJ class context
+comment0.target=Mecanico
+comment0.text=\n\ Write\ a\ description\ of\ class\ Mecanico\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment1.params=nombre\ apellidos\ dni\ direccion\ numeroSeguridadSocial\ salario\ fechaIngreso
+comment1.target=Mecanico(java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ double,\ java.time.LocalDate)
+comment2.params=
+comment2.target=int\ getNumeroReparacionesRealizas()
+comment3.params=
+comment3.target=java.lang.String\ toString()
+numComments=4
