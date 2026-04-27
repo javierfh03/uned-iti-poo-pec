@@ -26,7 +26,7 @@ public class Robot
     public void ensamblarComponente(Vehiculo vehiculo)
     {
         try {
-            Thread.sleep(this.operarioAsignado.getTiempoDedicacion() * 1000); 
+            Thread.sleep(this.operarioAsignado.getTiempoDedicacion()); 
             
             vehiculo.siguienteEstado();
             this.operarioAsignado.aumentarNumeroMontajesRealizados();
@@ -47,5 +47,18 @@ public class Robot
         this.operarioAsignado = null;
         
         return operarioParaExtraer;
+    }
+    
+    public String toString() 
+    {
+        String infoOperario = (this.operarioAsignado != null) 
+            ? this.operarioAsignado.toString()
+            : "LIBRE";
+    
+        return String.format(
+            "Robot: Tipo: %s - [%s]",
+            this.tipoRobot,
+            infoOperario
+        );
     }
 }

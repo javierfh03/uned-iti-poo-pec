@@ -4,7 +4,22 @@ import gestion.GestionTrabajadores;
 import gestion.Almacen;
 import trabajadores.OperarioEstandar;
 import trabajadores.OperarioEficiente;
+import trabajadores.GestorPlanta;
+import vehiculos.Gasolina;
+import vehiculos.Hibrido;
+import vehiculos.Electrico;
+import vehiculos.Tapiceria;
+import vehiculos.Turismo;
+import vehiculos.Deportivo;
+import vehiculos.Furgoneta;
+import vehiculos.Deportivo;
+import vehiculos.Furgoneta;
+import vehiculos.RuedaNormal;
+import vehiculos.RuedaTodoterreno;
+import vehiculos.RuedaDeportiva;
 import java.time.LocalDate;
+import trabajadores.MecanicoEstandar;
+import trabajadores.MecanicoEficiente;
 
 /**
  * Write a description of class GenerarDatos here.
@@ -16,9 +31,76 @@ public class GeneradorDatos
 {
     public static void inyectarDatos(GestionTrabajadores gestionTrabajadores, Almacen almacen)
     {
+        GeneradorDatos.inyectarMecanicosEficientes(gestionTrabajadores);
+        GeneradorDatos.inyectarMecanicosEstandar(gestionTrabajadores);
         GeneradorDatos.inyectarOperariosEstandar(gestionTrabajadores);
         GeneradorDatos.inyectarOperariosEficientes(gestionTrabajadores);
+        GeneradorDatos.inyectarGestoresPlanta(gestionTrabajadores);
+        GeneradorDatos.inyectarMotores(almacen);
+        GeneradorDatos.inyectarRuedas(almacen);
+        GeneradorDatos.inyectarTapicerias(almacen);
+        GeneradorDatos.inyectarVehiculos(almacen);
     }
+    
+    private static void inyectarGestoresPlanta(GestionTrabajadores gestionTrabajadores)
+    {
+        gestionTrabajadores.agregar(new GestorPlanta(
+            "Pedro",
+            "Garcia Aguado",
+            "92921212A",
+            "Calle Mayor 12",
+            "SS044",
+            2500,
+            LocalDate.of(2026, 1, 9)
+        ));
+    }
+    
+    private static void inyectarMecanicosEstandar(GestionTrabajadores gestionTrabajadores)
+    {
+        gestionTrabajadores.agregar(new MecanicoEstandar(
+            "Javier",
+            "Ibarra",
+            "12345672Z",
+            "Calle Mayor 21",
+            "SS231",
+            1500,
+            LocalDate.of(2026, 1, 10)
+        ));
+
+        gestionTrabajadores.agregar(new MecanicoEstandar(
+            "Francico",
+            "Sombolai",
+            "23456781Z",
+            "Avenida Espania 1",
+            "SS232",
+            1550,
+            LocalDate.of(2026, 10, 4)
+        ));
+    }
+    
+    private static void inyectarMecanicosEficientes(GestionTrabajadores gestionTrabajadores)
+    {
+        gestionTrabajadores.agregar(new MecanicoEficiente(
+            "Juan",
+            "Fraga",
+            "12115672Z",
+            "Calle Mayor 22",
+            "SS112",
+            1800,
+            LocalDate.of(2026, 1, 10)
+        ));
+
+        gestionTrabajadores.agregar(new MecanicoEficiente(
+            "Choche",
+            "Jaka",
+            "2322781Z",
+            "Avenida Espania 11",
+            "SS222",
+            1800,
+            LocalDate.of(2026, 10, 4)
+        ));
+    }
+
     
     private static void inyectarOperariosEstandar(GestionTrabajadores gestionTrabajadores)
     {
@@ -145,5 +227,62 @@ public class GeneradorDatos
             1920,
             LocalDate.of(2016, 4, 1)
         ));
+    }
+    
+    private static void inyectarMotores(Almacen almacen)
+    {
+        almacen.agregarMotor(new Gasolina(2.0, 150.0, 4));
+        almacen.agregarMotor(new Hibrido(1.2, 90.0, 3));
+        almacen.agregarMotor(new Electrico(4.0, 450.0, 8));
+    }
+
+    private static void inyectarTapicerias(Almacen almacen)
+    {
+        almacen.agregarTapiceria(Tapiceria.ALCANTARA);
+        almacen.agregarTapiceria(Tapiceria.CUERO);
+        almacen.agregarTapiceria(Tapiceria.TELA);
+    }
+
+    private static void inyectarRuedas(Almacen almacen)
+    {
+        almacen.agregarRueda(new RuedaNormal(205, 16, 615, 210));
+        almacen.agregarRueda(new RuedaDeportiva(275, 20, 750, 320));
+        almacen.agregarRueda(new RuedaTodoterreno(285, 18, 1320, 170));    
+    }
+    
+    private static void inyectarVehiculos(Almacen almacen)
+    {
+        almacen.agregarVehiculo(
+            new Turismo(
+                1250.0, 
+                1850.0, 
+                "Gris", 
+                new Gasolina(1.4, 110.0, 4),
+                Tapiceria.ALCANTARA,
+                new RuedaNormal(205, 16, 615, 210)
+            )
+        );
+
+        almacen.agregarVehiculo(
+            new Deportivo(
+                1250.0, 
+                1850.0, 
+                "Gris", 
+                new Gasolina(1.4, 110.0, 4),
+                Tapiceria.CUERO,
+                new RuedaNormal(205, 16, 615, 210)
+            )
+        );
+    
+        almacen.agregarVehiculo(
+            new Furgoneta(
+                1250.0, 
+                1850.0, 
+                "Gris", 
+                new Gasolina(1.4, 110.0, 4),
+                Tapiceria.TELA,
+                new RuedaNormal(205, 16, 615, 210)
+            )
+        );
     }
 }

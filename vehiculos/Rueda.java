@@ -26,4 +26,36 @@ public abstract class Rueda
         this.indiceCargaMaxima = indiceCargaMaxima;
         this.codigoVelocidadenKilometrosHora = codigoVelocidadenKilometrosHora;
     }
+    
+    public int getAncho()
+    {
+        return this.ancho;
+    }
+
+    public int getDiametroLlantaPulgadas() 
+    {
+        return this.diametroLlantaPulgadas;
+    }
+
+    public int getIndiceCargaKg() 
+    {
+        return this.indiceCargaMaxima;
+    }
+
+    public int getCodigoVelocidadKmH() 
+    {
+        return this.codigoVelocidadenKilometrosHora;
+    }
+
+    public String toString()
+    {
+        return String.format(
+            "Rueda: %s - Ancho: %d mm - Diametro: %d\" - Indice Carga: %d Kg - Cod. Velocidad: %d Km/h",
+            this.getClass().getSimpleName(),
+            this.ancho,
+            this.diametroLlantaPulgadas,
+            this.indiceCargaMaxima,
+            this.codigoVelocidadenKilometrosHora
+        );
+    }
 }

@@ -1,0 +1,9 @@
+#BlueJ class context
+comment0.target=VistaObtenerVehiculosConsola
+comment1.params=gestionTrabjadores\ almacen\ dashBoard
+comment1.target=VistaObtenerVehiculosConsola(gestion.GestionTrabajadores,\ gestion.Almacen,\ gestion.DashBoard)
+comment2.params=
+comment2.target=void\ pintarVista()
+comment3.params=
+comment3.target=Vista\ manejarEntrada()
+numComments=4

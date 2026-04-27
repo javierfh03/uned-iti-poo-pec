@@ -76,16 +76,7 @@ public abstract class Trabajador
     public String toString()
     {
         return String.format(
-            "Trabajador: " +
-            "\n  - tipo: %s" +
-            "\n  - nombre: %s" +
-            "\n  - apellidos: %s" +
-            "\n  - dni: %s" +
-            "\n  - direccion: %s" +
-            "\n  - numero seguridad social: %s" +
-            "\n  - salario: %.2f €" +
-            "\n  - fecha ingreso: %s" +
-            "\n\n",
+            "%s: %s %s - DNI: %s - Dir: %s - NSS: %s - Salario: %.2f € - Ingreso: %s",
             this.getClass().getSimpleName(),
             this.nombre,
             this.apellidos,

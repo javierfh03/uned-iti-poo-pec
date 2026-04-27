@@ -1,0 +1,12 @@
+#BlueJ class context
+comment0.target=DashBoardMemoria
+comment0.text=\n\ Write\ a\ description\ of\ class\ DashBoardMemoria\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment1.params=
+comment1.target=DashBoardMemoria()
+comment2.params=
+comment2.target=montaje.CadenaMontaje\ getCadenaMontajeTutismos()
+comment3.params=
+comment3.target=montaje.CadenaMontaje\ getCadenaMontajeDeportivos()
+comment4.params=
+comment4.target=montaje.CadenaMontaje\ getCadenaMontajeFurgonetas()
+numComments=5

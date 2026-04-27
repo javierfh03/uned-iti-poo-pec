@@ -1,18 +1,14 @@
 #BlueJ class context
 comment0.target=Scheduler
 comment0.text=\n\ Write\ a\ description\ of\ class\ Scheduler\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
-comment1.params=gestionTrabajadores\ almacen\ cadenaMontajeDeportivo\ cadenaMontajeTurismo\ cadenaMontajeFurgoneta
-comment1.target=Scheduler(GestionTrabajadores,\ Almacen,\ montaje.CadenaMontaje,\ montaje.CadenaMontaje,\ montaje.CadenaMontaje)
-comment2.params=
-comment2.target=void\ prepararTrabajadores()
+comment1.params=gestionTrabajadores\ almacen\ dashBoard
+comment1.target=Scheduler(GestionTrabajadores,\ Almacen,\ DashBoard)
+comment2.params=cadenaMontaje
+comment2.target=void\ ejecutarMontaje(montaje.CadenaMontaje)
 comment3.params=
-comment3.target=vehiculos.Vehiculo\ ejecutarMontajeDeportivo()
+comment3.target=void\ ejecutarMontajeTurismo()
 comment4.params=
-comment4.target=vehiculos.Vehiculo\ ejecutarMontajeTurismo()
+comment4.target=void\ ejecutarMontajeDeportivo()
 comment5.params=
-comment5.target=vehiculos.Vehiculo\ ejecutarMontajeFurgoneta()
-comment6.params=cadenaMontaje
-comment6.target=vehiculos.Vehiculo\ ejecutarMontaje(montaje.CadenaMontaje)
-comment7.params=
-comment7.target=void\ extraerTrabajadoresDeCadenasDeMontaje()
-numComments=8
+comment5.target=void\ ejecutarMontajeFurgonetas()
+numComments=6

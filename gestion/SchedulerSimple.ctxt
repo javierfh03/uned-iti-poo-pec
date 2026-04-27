@@ -1,8 +1,8 @@
 #BlueJ class context
 comment0.target=SchedulerSimple
 comment0.text=\n\ Write\ a\ description\ of\ class\ SchedulerSimple\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
-comment1.params=gestionTrabajadores\ almacen\ cadenaMontajeDeportivo\ cadenaMontajeTurismo\ cadenaMontajeFurgoneta
-comment1.target=SchedulerSimple(GestionTrabajadores,\ Almacen,\ montaje.CadenaMontaje,\ montaje.CadenaMontaje,\ montaje.CadenaMontaje)
+comment1.params=gestionTrabajadores\ almacen\ dashBoard
+comment1.target=SchedulerSimple(GestionTrabajadores,\ Almacen,\ DashBoard)
 comment2.params=cadenaMontaje
-comment2.target=vehiculos.Vehiculo\ ejecutarMontaje(montaje.CadenaMontaje)
+comment2.target=void\ ejecutarMontaje(montaje.CadenaMontaje)
 numComments=3

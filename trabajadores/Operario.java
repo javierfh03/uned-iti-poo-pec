@@ -46,29 +46,12 @@ public abstract class Operario extends MecanicoOperario
         return this.numeroMontajesRealizados;
     }
     
-    public String toString()
+    public String toString() 
     {
         return String.format(
-            "Trabajador: " +
-            "\n  - tipo: %s" +
-            "\n  - numero montajes realizados: %s" +
-            "\n  - nombre: %s" +
-            "\n  - apellidos: %s" +
-            "\n  - dni: %s" +
-            "\n  - direccion: %s" +
-            "\n  - numero seguridad social: %s" +
-            "\n  - salario: %.2f €" +
-            "\n  - fecha ingreso: %s" +
-            "\n\n",
-            this.getClass().getSimpleName(),
-            this.numeroMontajesRealizados,
-            this.nombre,
-            this.apellidos,
-            this.dni,
-            this.direccion,
-            this.numeroSeguridadSocial,
-            this.salario,
-            this.fechaIngreso
+            "%s - Montajes: %d",
+            super.toString(),
+            this.numeroMontajesRealizados
         );
     }
 }

@@ -1,0 +1,8 @@
+#BlueJ class context
+comment0.target=SchedulerComplejo
+comment0.text=\n\ Write\ a\ description\ of\ class\ SchedulerComplejo\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment1.params=gestionTrabajadores\ almacen\ dashBoard
+comment1.target=SchedulerComplejo(GestionTrabajadores,\ Almacen,\ DashBoard)
+comment2.params=cadenaMontaje
+comment2.target=void\ ejecutarMontaje(montaje.CadenaMontaje)
+numComments=3

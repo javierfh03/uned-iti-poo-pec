@@ -22,7 +22,10 @@ public abstract class Vehiculo
         int numeroPlazas, 
         double peso, 
         double pesoMaximo, 
-        String color
+        String color,
+        Motor motor,
+        Tapiceria tapiceria,
+        Rueda rueda
     ) 
     {
         this.numeroPlazas = numeroPlazas;
@@ -30,6 +33,10 @@ public abstract class Vehiculo
         this.pesoMaximo = pesoMaximo;
         this.color = color;
         this.estadoVehiculo = EstadoVehiculo.CHASIS;
+        this.motor = motor;
+        this.tapiceria = tapiceria;
+        this.rueda = rueda;
+
     }
     
     public String getColor()
@@ -71,26 +78,6 @@ public abstract class Vehiculo
     {
         return rueda;
     }
-
-    public void setNumeroPlazas(int numeroPlazas)
-    {
-        this.numeroPlazas = numeroPlazas;
-    }
-
-    public void setTapiceria(Tapiceria tapiceria)
-    {
-        this.tapiceria = tapiceria;
-    }
-
-    public void setMotor(Motor motor)
-    {
-        this.motor = motor;
-    }
-    
-    public void setRueda(Rueda rueda)
-    {
-        this.rueda = rueda;
-    }
     
     public void siguienteEstado()
     {
@@ -106,32 +93,23 @@ public abstract class Vehiculo
                 break;
             case EstadoVehiculo.RUEDAS:
                 this.estadoVehiculo = EstadoVehiculo.COMPLETO;
+                break;
         }
     }
     
-    public String toString()
-    {
-        return String.format(
-            "Vehiculo: " +
-            "\n  - tipo: %s" +
-            "\n  - plazas: %d" +
-            "\n  - peso: %.2f Kg" +
-            "\n  - peso maximo: %.2f Kg" +
-            "\n  - color: %s" +
-            "\n  - estado: %s" +
-            "\n  - tapiceria: %s" +
-            "\n  - motor: %s" +
-            "\n  - rueda: %s" +
-            "\n\n",
-            this.getClass().getSimpleName(),
-            this.numeroPlazas,
-            this.peso,
-            this.pesoMaximo,
-            this.color,
-            this.estadoVehiculo,
-            this.tapiceria != null ? this.tapiceria : "Tapiceria sin estabñecer",
-            this.motor != null ? this.motor : "Motor sin establecer",
-            this.rueda != null ? this.rueda : "Rueda sin establecer"
-        );
-    }
+    public String toString() 
+{
+    return String.format(
+        "Vehiculo: %s - Plazas: %d - Peso: %.2f Kg - Peso Max: %.2f Kg - Color: %s - Estado: %s\n\t%s\n\t%s\n\tTapiceria: %s",
+        this.getClass().getSimpleName(),
+        this.numeroPlazas,
+        this.peso,
+        this.pesoMaximo,
+        this.color,
+        this.estadoVehiculo,
+        this.rueda.toString(),
+        this.motor.toString(),
+        this.tapiceria
+    );
+}
 }

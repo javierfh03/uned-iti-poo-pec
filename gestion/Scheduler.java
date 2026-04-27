@@ -20,83 +20,34 @@ public abstract class Scheduler
     protected GestionTrabajadores gestionTrabajadores;
     protected Almacen almacen;
     protected boolean trabajadoresListos;
-    protected CadenaMontaje<Deportivo> cadenaMontajeDeportivo;
-    protected CadenaMontaje<Turismo> cadenaMontajeTurismo;
-    protected CadenaMontaje<Furgoneta> cadenaMontajeFurgoneta;
+    protected DashBoard dashBoard;
     
     public Scheduler(
         GestionTrabajadores gestionTrabajadores, 
         Almacen almacen,
-        CadenaMontaje<Deportivo> cadenaMontajeDeportivo,
-        CadenaMontaje<Turismo> cadenaMontajeTurismo,
-        CadenaMontaje<Furgoneta> cadenaMontajeFurgoneta
+        DashBoard dashBoard
     )
     {
         this.gestionTrabajadores = gestionTrabajadores;
         this.almacen = almacen;
+        this.dashBoard = dashBoard;
         this.trabajadoresListos = false;
-        this.cadenaMontajeDeportivo = cadenaMontajeDeportivo;
-        this.cadenaMontajeTurismo = cadenaMontajeTurismo;
-        this.cadenaMontajeFurgoneta = cadenaMontajeFurgoneta;
     }
     
-    public void prepararTrabajadores() 
+    protected abstract void ejecutarMontaje(CadenaMontaje cadenaMontaje);
+    
+    public void ejecutarMontajeTurismo()
     {
-        this.cadenaMontajeDeportivo.asignarOperadoresConRobots(
-            new Operario [] {
-                this.gestionTrabajadores.extraerOperario(),
-                this.gestionTrabajadores.extraerOperario(),
-                this.gestionTrabajadores.extraerOperario(),
-                this.gestionTrabajadores.extraerOperario()
-            }
-        );
-        
-        this.cadenaMontajeTurismo.asignarOperadoresConRobots(
-            new Operario [] {
-                this.gestionTrabajadores.extraerOperario(),
-                this.gestionTrabajadores.extraerOperario(),
-                this.gestionTrabajadores.extraerOperario(),
-                this.gestionTrabajadores.extraerOperario()
-            }
-        );
-        
-        this.cadenaMontajeFurgoneta.asignarOperadoresConRobots(
-            new Operario [] {
-                this.gestionTrabajadores.extraerOperario(),
-                this.gestionTrabajadores.extraerOperario(),
-                this.gestionTrabajadores.extraerOperario(),
-                this.gestionTrabajadores.extraerOperario()
-            }
-        );
+        this.ejecutarMontaje(this.dashBoard.getCadenaMontajeTutismos());
     }
     
-    public Vehiculo ejecutarMontajeDeportivo() 
+    public void ejecutarMontajeDeportivo()
     {
-        return this.ejecutarMontaje(this.cadenaMontajeDeportivo);
+        this.ejecutarMontaje(this.dashBoard.getCadenaMontajeDeportivos());
     }
     
-    public Vehiculo ejecutarMontajeTurismo() 
+    public void ejecutarMontajeFurgonetas()
     {
-        return this.ejecutarMontaje(this.cadenaMontajeTurismo);
-    }
-    
-    public Vehiculo ejecutarMontajeFurgoneta()
-    {
-        return this.ejecutarMontaje(this.cadenaMontajeFurgoneta);
-    }
-    
-    protected abstract Vehiculo ejecutarMontaje(CadenaMontaje cadenaMontaje);
-    
-    public void extraerTrabajadoresDeCadenasDeMontaje() 
-    {
-        ArrayList<Operario> operarios = new ArrayList<>();
-        operarios.addAll(Arrays.asList(this.cadenaMontajeDeportivo.extraerOperarios()));
-        operarios.addAll(Arrays.asList(this.cadenaMontajeTurismo.extraerOperarios()));
-        operarios.addAll(Arrays.asList(this.cadenaMontajeFurgoneta.extraerOperarios()));
-                
-        for (Operario operario : operarios)
-        {
-            this.gestionTrabajadores.agregar(operario);
-        }
+        this.ejecutarMontaje(this.dashBoard.getCadenaMontajeFurgonetas());
     }
 }

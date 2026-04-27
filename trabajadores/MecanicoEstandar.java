@@ -33,6 +33,6 @@ public class MecanicoEstandar extends Mecanico
     }
     
     public int getTiempoDedicacion() {
-        return new Random().nextInt(4) + 2;
+        return (new Random().nextInt(4) + 2) * 1000;
     }
 }

@@ -5,6 +5,7 @@ import gestion.GestionTrabajadoresMemoria;
 import gestion.AlmacenMemoria;
 import gestion.GestionTrabajadores;
 import gestion.Almacen;
+import gestion.DashBoard;
 
 /**
  * Write a description of class MenuPrincipalConsola here.
@@ -14,9 +15,13 @@ import gestion.Almacen;
  */
 public class VistaMenuPrincipalConsola extends Vista
 {
-    public VistaMenuPrincipalConsola(GestionTrabajadores gestionTrabjadores, Almacen almacen) 
+    public VistaMenuPrincipalConsola(
+        GestionTrabajadores gestionTrabjadores, 
+        Almacen almacen,
+        DashBoard dashBoard
+    ) 
     {
-        super(gestionTrabjadores, almacen);
+        super(gestionTrabjadores, almacen, dashBoard);
     }
     
     public void pintarVista()
@@ -44,12 +49,27 @@ public class VistaMenuPrincipalConsola extends Vista
             case 1:
                 return new VistaMenuGestionTrabajadoresConsola(
                     this.gestionTrabjadores,
-                    this.almacen
+                    this.almacen,
+                    this.dashBoard
                 );
             case 2:
-                break;
+                return new VistaGestionAlmacenConsola(
+                    this.gestionTrabjadores,
+                    this.almacen,
+                    this.dashBoard
+                );
             case 3:
-                break;
+                return new VistaDashboardConsola(
+                    this.gestionTrabjadores,
+                    this.almacen,
+                    this.dashBoard
+                );
+            case 4:
+                return new VistaIniciarSimuladorConsola(
+                    this.gestionTrabjadores,
+                    this.almacen,
+                    this.dashBoard
+                );
             case 0:
                 System.exit(0);
         }

@@ -9,4 +9,6 @@ comment3.params=operarioAsignado
 comment3.target=void\ setOperario(trabajadores.Operario)
 comment4.params=
 comment4.target=trabajadores.Operario\ extraerOperario()
-numComments=5
+comment5.params=
+comment5.target=java.lang.String\ toString()
+numComments=6

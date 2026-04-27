@@ -7,9 +7,9 @@ package vehiculos;
  * @author (your name)
  * @version (a version number or a date)
  */
-public class RuendaNormal extends Rueda
+public class RuedaNormal extends Rueda
 {
-    public RuendaNormal(
+    public RuedaNormal(
         int ancho, 
         int diametroLlantaPulgadas, 
         int indiceCargaKg, 

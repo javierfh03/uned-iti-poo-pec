@@ -33,6 +33,6 @@ public class MecanicoEficiente extends Mecanico
     }
     
     public int getTiempoDedicacion() {
-        return 1;
+        return 1 * 1000;
     }
 }

@@ -10,12 +10,22 @@ package vehiculos;
 public class Furgoneta extends Vehiculo
 {
     public Furgoneta(
-        int numeroPlazas, 
         double peso, 
         double pesoMaximo, 
-        String color
+        String color,
+        Motor motor,
+        Tapiceria tapiceria,
+        Rueda rueda
     )
     {
-        super(numeroPlazas, peso, pesoMaximo, color);
+        super(
+            3, 
+            peso, 
+            pesoMaximo, 
+            color, 
+            motor, 
+            tapiceria, 
+            rueda
+        );
     }
 }

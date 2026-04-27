@@ -1,8 +1,8 @@
 #BlueJ class context
 comment0.target=VistaAgregarTrabajadorConsola
 comment0.text=\n\ Write\ a\ description\ of\ class\ VistaAgregarTrabajadorConsola\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
-comment1.params=gestionTrabjadores\ almacen
-comment1.target=VistaAgregarTrabajadorConsola(gestion.GestionTrabajadores,\ gestion.Almacen)
+comment1.params=gestionTrabjadores\ almacen\ dashBoard
+comment1.target=VistaAgregarTrabajadorConsola(gestion.GestionTrabajadores,\ gestion.Almacen,\ gestion.DashBoard)
 comment2.params=
 comment2.target=void\ pintarVista()
 comment3.params=

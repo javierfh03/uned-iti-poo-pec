@@ -17,12 +17,12 @@ import trabajadores.GestorPlanta;
 public interface GestionTrabajadores
 {
     public void agregar(Trabajador trabajador);
-    public Operario extraerOperario();
-    public Mecanico extraerMecanico(int numeroReparacionesMinimas);
+    public Operario extraerOperario(Operario operario);
+    public Mecanico extraerMecanico(Mecanico mecanico);
     public AdministradorSistema extraerAdministradorSistema();
     public GestorPlanta extraerGestorPlanta();
     public Trabajador[] obtenerTodos();
     public Trabajador buscarTrabajadorPorDni(String dni);
-    public Operario[] obtenerOperariosOrdenadosAlfabeticamente();
-    public Operario[] obtenerOperariosOrdenadosPorProductividad();
+    public Operario[] obtenerTodosLosOperarios();
+    public Mecanico[] obtenerTodosLosMecanicos();
 }

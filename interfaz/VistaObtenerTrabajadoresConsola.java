@@ -5,6 +5,7 @@ import gestion.GestionTrabajadoresMemoria;
 import gestion.AlmacenMemoria;
 import gestion.GestionTrabajadores;
 import gestion.Almacen;
+import gestion.DashBoard;
 import trabajadores.Trabajador;
 
 /**
@@ -15,9 +16,13 @@ import trabajadores.Trabajador;
  */
 public class VistaObtenerTrabajadoresConsola extends Vista
 {
-    public VistaObtenerTrabajadoresConsola(GestionTrabajadores gestionTrabjadores, Almacen almacen) 
+    public VistaObtenerTrabajadoresConsola(
+        GestionTrabajadores gestionTrabjadores, 
+        Almacen almacen,
+        DashBoard dashBoard
+    ) 
     {
-        super(gestionTrabjadores, almacen);
+        super(gestionTrabjadores, almacen, dashBoard);
     }
     
     public void pintarVista()
@@ -41,7 +46,8 @@ public class VistaObtenerTrabajadoresConsola extends Vista
         
         return new VistaMenuGestionTrabajadoresConsola(
             this.gestionTrabjadores,
-            this.almacen
+            this.almacen,
+            this.dashBoard
         );
     }
 }

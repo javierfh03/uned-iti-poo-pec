@@ -14,7 +14,7 @@ import vehiculos.Furgoneta;
  */
 public interface DashBoard
 {
-    public CadenaMontaje<Deportivo> getCadenaMontajeTutismos();
-    public CadenaMontaje<Turismo> getCadenaMontajeDeportivos();
+    public CadenaMontaje<Turismo> getCadenaMontajeTutismos();
+    public CadenaMontaje<Deportivo> getCadenaMontajeDeportivos();
     public CadenaMontaje<Furgoneta> getCadenaMontajeFurgonetas();
 }

@@ -33,6 +33,6 @@ public class OperarioEficiente extends Operario
     }
     
     public int getTiempoDedicacion() {
-        return 1;
+        return 1 * 1000;
     }
 }

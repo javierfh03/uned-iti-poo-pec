@@ -54,7 +54,13 @@ public class CadenaMontaje<T extends Vehiculo>
     
     public void ejecutarPaso() 
     {
-        switch (vehiculoEnConstruccion.getEstadoVehiculo()) {
+        if (vehiculoEnConstruccion == null)
+        {
+            throw new IllegalStateException("No hay vehculo asociado en la cadena");
+        }
+        
+        switch (vehiculoEnConstruccion.getEstadoVehiculo()) 
+        {
             case EstadoVehiculo.CHASIS:
                 this.robotChasis.ensamblarComponente(this.vehiculoEnConstruccion);
                 break;
@@ -71,13 +77,12 @@ public class CadenaMontaje<T extends Vehiculo>
                 this.montajeTerminado = true;
                 break;
         }
-        
-        this.vehiculoEnConstruccion.siguienteEstado();
     }
     
     public Operario[] extraerOperarios()
     {
-        Operario[] operariosCadena = new Operario[] {
+        Operario[] operariosCadena = new Operario[] 
+        {
             this.robotChasis.extraerOperario(),
             this.robotMotor.extraerOperario(),
             this.robotTapiceria.extraerOperario(),
@@ -106,5 +111,26 @@ public class CadenaMontaje<T extends Vehiculo>
     public boolean isMontajeTerminado()
     {
         return this.montajeTerminado;
+    }
+    
+    public EstadoVehiculo getEstadoDelVehiculo() 
+    {
+        return vehiculoEnConstruccion.getEstadoVehiculo();
+    }
+    
+    public String toString() 
+    {
+        String infoVehiculo = (this.vehiculoEnConstruccion != null) 
+            ? this.vehiculoEnConstruccion.toString() 
+            : "VACÍA (Sin vehiculo)";
+    
+        return String.format(
+            "CadenaMontaje: \n\t- [ %s ] \n\t- [ %s ] \n\t- [ %s ] \n\t- [ %s ] \n\t- %s",
+            this.robotChasis,
+            this.robotMotor,
+            this.robotTapiceria,
+            this.robotRuedas,
+            infoVehiculo
+        );
     }
 }

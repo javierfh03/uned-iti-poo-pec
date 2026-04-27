@@ -6,6 +6,7 @@ import gestion.GestionTrabajadoresMemoria;
 import gestion.AlmacenMemoria;
 import gestion.GestionTrabajadores;
 import gestion.Almacen;
+import gestion.DashBoard;
 import trabajadores.Trabajador;
 
 /**
@@ -16,21 +17,27 @@ import trabajadores.Trabajador;
  */
 public class VistaBuscarTrabajadorConsola extends Vista
 {
-    public VistaBuscarTrabajadorConsola(GestionTrabajadores gestionTrabjadores, Almacen almacen) 
+    public VistaBuscarTrabajadorConsola(
+        GestionTrabajadores gestionTrabjadores,
+        Almacen almacen,
+        DashBoard dashBoard
+    ) 
     {
-        super(gestionTrabjadores, almacen);
+        super(gestionTrabjadores, almacen, dashBoard);
     }
     
     public void pintarVista()
     {
         System.out.print("\u000C");
-        System.out.println("Introduzca el DNI del trabajador: ");
+        System.out.println("Buscar trabajador");
+        System.out.println("-----------------\n");
     }
     
     public Vista manejarEntrada()
     {
         Scanner escaner = new Scanner(System.in);
         
+        System.out.println("Introduzca el DNI del trabajador: ");
         try 
         {
             Trabajador trabajador = this.gestionTrabjadores.buscarTrabajadorPorDni(
@@ -49,7 +56,8 @@ public class VistaBuscarTrabajadorConsola extends Vista
         
         return new VistaMenuGestionTrabajadoresConsola(
             this.gestionTrabjadores,
-            this.almacen
+            this.almacen,
+            this.dashBoard
         );
     }
 }

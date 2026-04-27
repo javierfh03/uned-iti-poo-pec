@@ -8,7 +8,6 @@ import trabajadores.Operario;
 import trabajadores.Mecanico;
 import trabajadores.AdministradorSistema;
 import trabajadores.GestorPlanta;
-import java.util.Iterator;
 
 /**
  * Write a description of class GestionTrabajadoresMemoria here.
@@ -54,41 +53,29 @@ public class GestionTrabajadoresMemoria implements GestionTrabajadores
         }
     }
     
-    public Operario extraerOperario() 
+    public Operario extraerOperario(Operario operario) 
     {
-        if (this.listaOperarios.isEmpty()) 
+        if (this.listaOperarios.contains(operario)) 
         {
-            throw new NoSuchElementException("No hay operarios disponibles");
-        }
-
-        return this.listaOperarios.poll(); 
-    }
-    
-    public Mecanico extraerMecanico(int numeroReparacionesMinimas)
-    {
-        Iterator<Mecanico> iterador = this.listaMecanicos.iterator();
-        
-        if (this.listaMecanicos.isEmpty()) 
-        {
-            throw new NoSuchElementException("No hay mecanicos disponibles");
-        }
-        
-
-        while (iterador.hasNext()) 
-        {
-            Mecanico mecanico = iterador.next();
+            this.listaOperarios.remove(operario);
             
-            if (mecanico.getNumeroReparacionesRealizas() >= numeroReparacionesMinimas) {
-                iterador.remove();
-                return mecanico;
-            }
+            return operario;
         }
-
-        throw new NoSuchElementException(
-            String.format("No hay mecanicos disponibles con %d reparaciones", numeroReparacionesMinimas)
-        );
+        
+        throw new NoSuchElementException("No existe el mecanico");
     }
     
+    public Mecanico extraerMecanico(Mecanico mecanico) 
+    {
+        if (this.listaMecanicos.contains(mecanico)) 
+        {
+            this.listaMecanicos.remove(mecanico);
+            return mecanico;
+        }
+            
+        throw new NoSuchElementException("No existe el mecanico");
+    }
+        
     public AdministradorSistema extraerAdministradorSistema()
     {
         if (this.listaAdministradoresSistema.isEmpty()) 
@@ -142,13 +129,13 @@ public class GestionTrabajadoresMemoria implements GestionTrabajadores
         throw new NoSuchElementException(String.format("Trabajador con DNI %s no existe", dni));
     }
     
-    public Operario[] obtenerOperariosOrdenadosAlfabeticamente()
+    public Operario[] obtenerTodosLosOperarios()
     {
-        return listaOperarios.toArray(Operario[]::new);       
+        return this.listaOperarios.toArray(Operario[]::new);
     }
-        
-    public Operario[] obtenerOperariosOrdenadosPorProductividad()
+    
+    public Mecanico[] obtenerTodosLosMecanicos()
     {
-        return listaOperarios.toArray(Operario[]::new);       
+        return this.listaMecanicos.toArray(Mecanico[]::new);
     }
 }

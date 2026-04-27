@@ -1,0 +1,16 @@
+#BlueJ class context
+comment0.target=Rueda
+comment0.text=\n\ Write\ a\ description\ of\ class\ Rueda\ here.\n\n\ @author\ ffraga15\n\ @version\ 1.0\n
+comment1.params=ancho\ diametroLlantaPulgadas\ indiceCargaKg\ codigoVelocidadKmH
+comment1.target=Rueda(int,\ int,\ int,\ int)
+comment2.params=
+comment2.target=int\ getAncho()
+comment3.params=
+comment3.target=int\ getDiametroLlantaPulgadas()
+comment4.params=
+comment4.target=int\ getIndiceCargaKg()
+comment5.params=
+comment5.target=int\ getCodigoVelocidadKmH()
+comment6.params=
+comment6.target=java.lang.String\ toString()
+numComments=7

@@ -29,10 +29,10 @@ public class OperarioEstandar extends Operario
             salario, 
             fechaIngreso
         );
-        this.numeroMontajesRealizados = 10;
+        this.numeroMontajesRealizados = this.MONTAJES_OPERARIO_ESTANDAR;
     }
     
     public int getTiempoDedicacion() {
-        return 3;
+        return 3 * 1000;
     }
 }

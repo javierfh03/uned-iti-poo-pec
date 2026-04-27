@@ -2,10 +2,6 @@ package gestion;
 
 import montaje.CadenaMontaje;
 import trabajadores.Operario;
-import vehiculos.Deportivo;
-import vehiculos.Turismo;
-import vehiculos.Furgoneta;
-import vehiculos.Vehiculo;
 
 
 /**
@@ -19,24 +15,18 @@ public class SchedulerSimple extends Scheduler
     public SchedulerSimple(
         GestionTrabajadores gestionTrabajadores, 
         Almacen almacen,
-        CadenaMontaje<Deportivo> cadenaMontajeDeportivo,
-        CadenaMontaje<Turismo> cadenaMontajeTurismo,
-        CadenaMontaje<Furgoneta> cadenaMontajeFurgoneta
+        DashBoard dashBoard
     )
     {
         super(
             gestionTrabajadores, 
             almacen, 
-            cadenaMontajeDeportivo, 
-            cadenaMontajeTurismo,
-            cadenaMontajeFurgoneta
+            dashBoard
         );
     }
     
-    protected Vehiculo ejecutarMontaje(CadenaMontaje cadenaMontaje) 
+    protected void ejecutarMontaje(CadenaMontaje cadenaMontaje) 
     {
         cadenaMontaje.ejecutarPaso();
-        
-        return cadenaMontaje.getVehiculo();
     }
 }
