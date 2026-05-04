@@ -1,14 +1,22 @@
 #BlueJ class context
 comment0.target=Scheduler
-comment0.text=\n\ Write\ a\ description\ of\ class\ Scheduler\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ abstracta\ que\ define\ el\ comportamiento\ base\ para\ programar\ tareas\ en\ las\ cadenas.\n
 comment1.params=gestionTrabajadores\ almacen\ dashBoard
 comment1.target=Scheduler(GestionTrabajadores,\ Almacen,\ DashBoard)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ las\ dependencias\ necesarias\ para\ orquestar\ la\ planta.\n
 comment2.params=cadenaMontaje
 comment2.target=void\ ejecutarMontaje(montaje.CadenaMontaje)
+comment2.text=\n\ Metodo\ abstracto\ que\ delega\ la\ logica\ especifica\ de\ ejecucion\ del\ montaje\ a\ las\ subclases.\n
 comment3.params=
 comment3.target=void\ ejecutarMontajeTurismo()
+comment3.text=\n\ Metodo\ que\ solicita\ el\ inicio\ del\ montaje\ en\ la\ cadena\ de\ turismos.\n
 comment4.params=
 comment4.target=void\ ejecutarMontajeDeportivo()
+comment4.text=\n\ Metodo\ que\ solicita\ el\ inicio\ del\ montaje\ en\ la\ cadena\ de\ deportivos.\n
 comment5.params=
 comment5.target=void\ ejecutarMontajeFurgonetas()
-numComments=6
+comment5.text=\n\ Metodo\ que\ solicita\ el\ inicio\ del\ montaje\ en\ la\ cadena\ de\ furgonetas.\n
+comment6.params=
+comment6.target=void\ simularErrorEnCadena()
+comment6.text=\n\ Metodo\ que\ introduce\ un\ fallo\ aleatorio\ en\ la\ cinta\ transportadora\ con\ una\ probabilidad\ del\ 30%.\n
+numComments=7

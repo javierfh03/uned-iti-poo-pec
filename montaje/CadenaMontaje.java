@@ -20,16 +20,18 @@ public class CadenaMontaje<T extends Vehiculo>
     private Robot robotMotor;
     private Robot robotTapiceria;
     private Robot robotRuedas;
+    private HistoricoVehiculos historicoVehiculos;
     private T vehiculoEnConstruccion;
     private boolean montajeTerminado;
     
-    public CadenaMontaje()
+    public CadenaMontaje(HistoricoVehiculos historicoVehiculos)
     {
         this.robotChasis = new Robot(TipoRobot.CHASIS);
         this.robotMotor = new Robot(TipoRobot.MOTOR);
         this.robotTapiceria = new Robot(TipoRobot.TAPICERIA);
         this.robotRuedas = new Robot(TipoRobot.RUEDAS);
         this.montajeTerminado = false;
+        this.historicoVehiculos = historicoVehiculos;
     }
     
     public void asignarOperadoresConRobots(Operario[] operarios)
@@ -75,6 +77,7 @@ public class CadenaMontaje<T extends Vehiculo>
                 break;
             case EstadoVehiculo.COMPLETO:
                 this.montajeTerminado = true;
+                this.historicoVehiculos.guardarVehiculo(vehiculoEnConstruccion);
                 break;
         }
     }
@@ -116,6 +119,11 @@ public class CadenaMontaje<T extends Vehiculo>
     public EstadoVehiculo getEstadoDelVehiculo() 
     {
         return vehiculoEnConstruccion.getEstadoVehiculo();
+    }
+    
+    public HistoricoVehiculos getHistoricoVehiculos()
+    {
+        return this.historicoVehiculos;
     }
     
     public String toString() 

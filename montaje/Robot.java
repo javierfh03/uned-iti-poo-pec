@@ -29,7 +29,9 @@ public class Robot
             Thread.sleep(this.operarioAsignado.getTiempoDedicacion()); 
             
             vehiculo.siguienteEstado();
-            this.operarioAsignado.aumentarNumeroMontajesRealizados();
+            this.operarioAsignado.setNumeroMontajesRealizados(
+                this.operarioAsignado.getNumeroMontajesRealizados() + 1
+            );
         } catch (InterruptedException e) {
             System.err.println("¡Error! Montaje interrumpido.");
         }

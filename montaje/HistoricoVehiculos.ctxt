@@ -1,0 +1,10 @@
+#BlueJ class context
+comment0.target=HistoricoVehiculos
+comment0.text=\n\ Write\ a\ description\ of\ class\ HistoricoVehiculos\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment1.params=vehiculo
+comment1.target=void\ guardarVehiculo(vehiculos.Vehiculo)
+comment1.text=\n\ Almacena\ un\ vehiculo\ en\ el\ historial\ con\ la\ fecha\ y\ hora\ actual.\n
+comment2.params=
+comment2.target=java.util.Map\ obtenerTodos()
+comment2.text=\n\ Recupera\ todos\ los\ vehiculos\ construidos.\n
+numComments=3

@@ -3,13 +3,13 @@ package trabajadores;
 import java.time.LocalDate;
 
 /**
- * Write a description of class MecanicoEfeciente here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa a un mecanico con alta experiencia y rapidez en las reparaciones.
  */
 public class MecanicoEficiente extends Mecanico
 {
+    /**
+     * Constructor de la clase que establece el umbral de reparaciones para ser considerado eficiente.
+     */
     public MecanicoEficiente(
         String nombre,
         String apellidos,
@@ -32,6 +32,10 @@ public class MecanicoEficiente extends Mecanico
         this.numeroReparacionesRealizadas = this.REPARACIONES_MECANICO_EFICIENTE;
     }
     
+    /**
+     * Metodo que retorna el tiempo de dedicacion fijo de un mecanico eficiente (1 segundo).
+     */
+    @Override
     public int getTiempoDedicacion() {
         return 1 * 1000;
     }

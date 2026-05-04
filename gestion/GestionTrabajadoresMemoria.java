@@ -10,10 +10,7 @@ import trabajadores.AdministradorSistema;
 import trabajadores.GestorPlanta;
 
 /**
- * Write a description of class GestionTrabajadoresMemoria here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que gestiona a los trabajadores almacenandolos en memoria.
  */
 public class GestionTrabajadoresMemoria implements GestionTrabajadores
 {
@@ -22,14 +19,22 @@ public class GestionTrabajadoresMemoria implements GestionTrabajadores
     private LinkedList<AdministradorSistema> listaAdministradoresSistema;
     private LinkedList<GestorPlanta> listaGestoresPlanta;
     
-    public GestionTrabajadoresMemoria() {
+    /**
+     * Constructor de la clase que inicializa las listas correspondientes a cada tipo de empleado.
+     */
+    public GestionTrabajadoresMemoria() 
+    {
         this.listaOperarios = new LinkedList<Operario>();
         this.listaMecanicos = new LinkedList<Mecanico>();
         this.listaAdministradoresSistema = new LinkedList<AdministradorSistema>();
         this.listaGestoresPlanta = new LinkedList<GestorPlanta>();
     }
     
-    public void agregar(Trabajador trabajador)
+    /**
+     * Metodo que clasifica y anade al trabajador a su lista segun su rol.
+     */
+    @Override
+    public void agregar(Trabajador trabajador) throws IllegalStateException
     {
         if (trabajador instanceof Operario) 
         {
@@ -53,7 +58,11 @@ public class GestionTrabajadoresMemoria implements GestionTrabajadores
         }
     }
     
-    public Operario extraerOperario(Operario operario) 
+    /**
+     * Metodo que extrae al operario indicado si este existe en la lista.
+     */
+    @Override
+    public Operario extraerOperario(Operario operario) throws NoSuchElementException
     {
         if (this.listaOperarios.contains(operario)) 
         {
@@ -65,9 +74,13 @@ public class GestionTrabajadoresMemoria implements GestionTrabajadores
         throw new NoSuchElementException("No existe el mecanico");
     }
     
-    public Mecanico extraerMecanico(Mecanico mecanico) 
+    /**
+     * Metodo que extrae al mecanico indicado si este existe en la lista.
+     */
+    @Override
+    public Mecanico extraerMecanico(Mecanico mecanico) throws NoSuchElementException
     {
-        if (this.listaMecanicos.contains(mecanico)) 
+        if (this.listaMecanicos.contains(mecanico))
         {
             this.listaMecanicos.remove(mecanico);
             return mecanico;
@@ -76,7 +89,11 @@ public class GestionTrabajadoresMemoria implements GestionTrabajadores
         throw new NoSuchElementException("No existe el mecanico");
     }
         
-    public AdministradorSistema extraerAdministradorSistema()
+    /**
+     * Metodo que retira y devuelve al primer administrador de sistema disponible.
+     */
+    @Override
+    public AdministradorSistema extraerAdministradorSistema() throws NoSuchElementException
     {
         if (this.listaAdministradoresSistema.isEmpty()) 
         {
@@ -86,7 +103,11 @@ public class GestionTrabajadoresMemoria implements GestionTrabajadores
         return this.listaAdministradoresSistema.poll();
     }
     
-    public GestorPlanta extraerGestorPlanta()
+    /**
+     * Metodo que retira y devuelve al primer gestor de planta disponible.
+     */
+    @Override
+    public GestorPlanta extraerGestorPlanta() throws NoSuchElementException
     {
         if (this.listaGestoresPlanta.isEmpty()) 
         {
@@ -96,7 +117,11 @@ public class GestionTrabajadoresMemoria implements GestionTrabajadores
         return this.listaGestoresPlanta.poll(); 
     }
     
-    public Trabajador[] obtenerTodos()
+    /**
+     * Metodo que obtiene la lista completa de todos los trabajadores registrados.
+     */
+    @Override
+    public Trabajador[] obtenerTodosLosTrabajadores()
     {
         LinkedList<Trabajador> listaTotalTrabajadores 
             = new LinkedList<Trabajador>();
@@ -109,6 +134,10 @@ public class GestionTrabajadoresMemoria implements GestionTrabajadores
         return listaTotalTrabajadores.toArray(Trabajador[]::new);
     }
     
+    /**
+     * Metodo que itera por todo el personal para localizar un registro con un DNI especifico.
+     */
+    @Override
     public Trabajador buscarTrabajadorPorDni(String dni) throws NoSuchElementException
     {
         LinkedList<Trabajador> trabajadores = new LinkedList<Trabajador>();
@@ -129,11 +158,19 @@ public class GestionTrabajadoresMemoria implements GestionTrabajadores
         throw new NoSuchElementException(String.format("Trabajador con DNI %s no existe", dni));
     }
     
+    /**
+     * Metodo que retorna un arreglo que contiene solo a los operarios.
+     */
+    @Override
     public Operario[] obtenerTodosLosOperarios()
     {
         return this.listaOperarios.toArray(Operario[]::new);
     }
     
+    /**
+     * Metodo que retorna un arreglo que contiene solo a los mecanicos.
+     */
+    @Override
     public Mecanico[] obtenerTodosLosMecanicos()
     {
         return this.listaMecanicos.toArray(Mecanico[]::new);

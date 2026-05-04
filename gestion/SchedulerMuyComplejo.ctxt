@@ -1,0 +1,13 @@
+#BlueJ class context
+comment0.target=SchedulerMuyComplejo
+comment0.text=\n\ Clase\ que\ representa\ el\ programador\ mas\ avanzado,\ incluyendo\ simulacion\ de\ apagones\ y\ averias.\n
+comment1.params=gestionTrabajadores\ almacen\ dashBoard
+comment1.target=SchedulerMuyComplejo(GestionTrabajadores,\ Almacen,\ DashBoard)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inyecta\ las\ dependencias\ al\ programador\ de\ alta\ complejidad.\n
+comment2.params=cadenaMontaje
+comment2.target=void\ ejecutarMontaje(montaje.CadenaMontaje)
+comment2.text=\n\ Metodo\ que\ somete\ la\ cadena\ a\ controles\ de\ fallos\ de\ red\ y\ de\ cinta\ antes\ de\ avanzar\ el\ montaje.\n
+comment3.params=
+comment3.target=void\ simularApagon()
+comment3.text=\n\ Metodo\ privado\ que\ puede\ lanzar\ una\ interrupcion\ de\ servicio\ electrico\ con\ un\ 20%\ de\ probabilidad.\n
+numComments=4

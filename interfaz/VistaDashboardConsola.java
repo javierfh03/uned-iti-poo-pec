@@ -29,7 +29,7 @@ public class VistaDashboardConsola extends Vista
         System.out.println("|Dashboard                                 |");
         System.out.println("+------------------------------------------+");
         System.out.println("|1. Preparar cadena                        |");
-        System.out.println("|2. Ver estadisticas                       |");
+        System.out.println("|2. Ver historico de la cadenas de montaje |");
         System.out.println("|0. Volver                                 |");
         System.out.println("+------------------------------------------+\n\n\n");
         System.out.println("Selecciona una opcion [0-6]: ");
@@ -44,6 +44,12 @@ public class VistaDashboardConsola extends Vista
         {
             case 1:
                 return new VistaPrepararCadenaConsola(
+                    this.gestionTrabjadores,
+                    this.almacen,
+                    this.dashBoard
+                );
+            case 2:
+                return new VistaHistoricoMontajesConsola(
                     this.gestionTrabjadores,
                     this.almacen,
                     this.dashBoard

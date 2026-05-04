@@ -1,11 +1,7 @@
 package vehiculos;
 
-
 /**
- * Enumeration class Tapiceria - write a description of the enum class here
- *
- * @author ffraga15
- * @version 1.0
+ * Enumeracion que define los tipos de materiales disponibles para la tapiceria.
  */
 public enum Tapiceria
 {

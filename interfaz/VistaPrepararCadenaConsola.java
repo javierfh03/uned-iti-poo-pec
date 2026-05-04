@@ -98,7 +98,7 @@ public class VistaPrepararCadenaConsola extends Vista
         System.out.println("Selecciona un vehiculo turismo:");
         for (int i = 0; i < disponibles.size(); i++) {
             Turismo turismo = disponibles.get(i);
-            System.out.printf("%d. %s", i + 1, turismo.toString());
+            System.out.printf("%d. %s\n", i + 1, turismo.toString());
         }
         
         System.out.print("\nOpcion: ");
@@ -132,7 +132,7 @@ public class VistaPrepararCadenaConsola extends Vista
         System.out.println("Selecciona un vehiculo deportivo:");
         for (int i = 0; i < disponibles.size(); i++) {
             Deportivo deportivo = disponibles.get(i);
-            System.out.printf("%d. %s",  i + 1, deportivo.toString());
+            System.out.printf("%d. %s\n",  i + 1, deportivo.toString());
         }
         
         System.out.print("\nOpcion: ");
@@ -166,7 +166,7 @@ public class VistaPrepararCadenaConsola extends Vista
         System.out.println("Selecciona una furgoneta:");
         for (int i = 0; i < disponibles.size(); i++) {
             Furgoneta furgoneta = disponibles.get(i);
-            System.out.printf("%d. %s", i + 1, furgoneta.toString());
+            System.out.printf("%d. %s\n", i + 1, furgoneta.toString());
         }
         
         System.out.print("\nOpcion: ");

@@ -22,7 +22,7 @@ public class VistaObtenerVehiculosConsola extends Vista
     {
         System.out.print("\u000C");
         System.out.println("+------------------------------------------+");
-        System.out.println("|Listado de Vehiculos en Almacen           |");
+        System.out.println("|Listado de vehiculos fabricados en almacen|");
         System.out.println("+------------------------------------------+");
         System.out.println("|1. Ver Turismos                           |");
         System.out.println("|2. Ver Deportivos                         |");

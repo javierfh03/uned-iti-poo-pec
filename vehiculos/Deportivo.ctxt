@@ -1,6 +1,7 @@
 #BlueJ class context
 comment0.target=Deportivo
-comment0.text=\n\ Write\ a\ description\ of\ class\ Deportivo\ here.\n\n\ @author\ ffraga15\n\ @version\ 1.0\n
+comment0.text=\n\ Clase\ que\ representa\ un\ vehiculo\ de\ tipo\ deportivo\ con\ dos\ plazas.\n
 comment1.params=peso\ pesoMaximo\ color\ motor\ tapiceria\ rueda
 comment1.target=Deportivo(double,\ double,\ java.lang.String,\ Motor,\ Tapiceria,\ Rueda)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ un\ deportivo\ con\ sus\ componentes\ especificos.\n
 numComments=2

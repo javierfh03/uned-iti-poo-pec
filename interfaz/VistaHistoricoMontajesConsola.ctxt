@@ -1,0 +1,11 @@
+#BlueJ class context
+comment0.target=VistaHistoricoMontajesConsola
+comment1.params=gestionTrabjadores\ almacen\ dashBoard
+comment1.target=VistaHistoricoMontajesConsola(gestion.GestionTrabajadores,\ gestion.Almacen,\ gestion.DashBoard)
+comment2.params=
+comment2.target=void\ pintarVista()
+comment3.params=
+comment3.target=Vista\ manejarEntrada()
+comment4.params=cadena
+comment4.target=void\ mostrarRegistros(montaje.CadenaMontaje)
+numComments=5

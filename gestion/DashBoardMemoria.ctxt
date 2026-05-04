@@ -1,12 +1,16 @@
 #BlueJ class context
 comment0.target=DashBoardMemoria
-comment0.text=\n\ Write\ a\ description\ of\ class\ DashBoardMemoria\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ implementa\ el\ panel\ de\ control\ para\ gestionar\ las\ cadenas\ de\ montaje\ en\ memoria.\n
 comment1.params=
 comment1.target=DashBoardMemoria()
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ las\ cadenas\ de\ montaje\ con\ su\ respectivo\ historico.\n
 comment2.params=
 comment2.target=montaje.CadenaMontaje\ getCadenaMontajeTutismos()
+comment2.text=\n\ Metodo\ que\ devuelve\ la\ referencia\ a\ la\ cadena\ de\ turismos.\n
 comment3.params=
 comment3.target=montaje.CadenaMontaje\ getCadenaMontajeDeportivos()
+comment3.text=\n\ Metodo\ que\ devuelve\ la\ referencia\ a\ la\ cadena\ de\ deportivos.\n
 comment4.params=
 comment4.target=montaje.CadenaMontaje\ getCadenaMontajeFurgonetas()
+comment4.text=\n\ Metodo\ que\ devuelve\ la\ referencia\ a\ la\ cadena\ de\ furgonetas.\n
 numComments=5

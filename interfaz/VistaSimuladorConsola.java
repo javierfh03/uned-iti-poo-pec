@@ -9,7 +9,13 @@ import gestion.Scheduler;
 import gestion.GestionTrabajadores;
 import trabajadores.GestorPlanta;
 import trabajadores.Mecanico;
+import trabajadores.MecanicoEstandar;
+import trabajadores.AdministradorSistema;
+import trabajadores.Operario;
+import trabajadores.OperarioEstandar;
+import trabajadores.OperarioEstandar;
 import java.util.Scanner;
+import javax.naming.ServiceUnavailableException;
 
 /**
  * Write a description of class VistaSimuladorConsola here.
@@ -36,7 +42,34 @@ public abstract class VistaSimuladorConsola extends Vista
         this.scheduler = scheduler;
     }
     
-    public abstract void pintarVista();
+    public void pintarVista()
+    {
+        System.out.println("Se empieza la simulacion compleja");
+        try 
+        {
+            this.asignarOperadoresEnCintasDeMontaje();
+            
+            while (true) 
+            {
+                this.ejecutarMontajes(this.EJECUTAR_MONTAJE_TURISMOS);
+                this.ejecutarMontajes(this.EJECUTAR_MONTAJE_FURGONETAS);
+                this.ejecutarMontajes(this.EJECUTAR_MONTAJE_DEPORTIVOS);
+                
+                if (this.estanLosMontajesTerminados())
+                {
+                    this.extraerVehiculosDeMontajes();
+                    break;
+                }
+            }
+            
+        } catch (IllegalStateException e) {
+            System.err.println(e.getMessage());
+        } catch (InterruptedException e) {
+            System.err.println("Ejecucion parada por el usuario");
+        } finally {
+            this.extraerOperadoresDeCadenasDeMontaje();
+        }
+    }
     
     public Vista manejarEntrada()
     {
@@ -55,6 +88,7 @@ public abstract class VistaSimuladorConsola extends Vista
     protected void ejecutarMontajes(int opcion) throws InterruptedException
     {
         GestorPlanta gestor = null;
+        AdministradorSistema administradorSistema = null;
         Mecanico mecanico = null;
         
         do 
@@ -103,7 +137,30 @@ public abstract class VistaSimuladorConsola extends Vista
                 Thread.sleep(mecanico.getTiempoDedicacion());
                 System.out.println("Cadena de montaje reparada");
                 
-                gestor.reinsertarMecanico(this.gestionTrabjadores, mecanico);
+                gestor.reinsertarTrabajador(this.gestionTrabjadores, mecanico);
+                
+                this.gestionTrabjadores.agregar(gestor);
+            }
+            catch (ServiceUnavailableException e)
+            {
+                gestor = this.gestionTrabjadores.extraerGestorPlanta();
+                
+                System.err.println(e.getMessage());
+                System.out.println("Gestor llama a administrador del sistema");
+                administradorSistema = gestor.llamarAdministradorSistema(this.gestionTrabjadores);
+                
+                System.out.println(administradorSistema);
+                
+                System.out.println("Se empieza a arreglar el sistema de geston");
+                administradorSistema.arreglarGestion();
+                System.out.println("Sistema de gestion reparado");
+                
+                System.out.println("Se empieza a arreglar el sistema de montaje");
+                administradorSistema.arreglarMontaje();
+                System.out.println("Sistema de montaje reparado");
+                
+                System.out.println("Apagon arreglado correctamente");
+                gestor.reinsertarTrabajador(this.gestionTrabjadores, administradorSistema);
                 
                 this.gestionTrabjadores.agregar(gestor);
             }
@@ -114,7 +171,7 @@ public abstract class VistaSimuladorConsola extends Vista
     {
         GestorPlanta gestor = this.gestionTrabjadores.extraerGestorPlanta();
         
-        System.out.println("Trabajadores se asignan al robot");
+        System.out.println("Operarios se asignan al robot");
         
         gestor.asignarOperadoresConCadenaDeMontaje(
             this.dashBoard.getCadenaMontajeTutismos(), 
@@ -141,7 +198,7 @@ public abstract class VistaSimuladorConsola extends Vista
     {
         GestorPlanta gestor = this.gestionTrabjadores.extraerGestorPlanta();
         
-        System.out.println("Los trabajadores se abandonan los robots");
+        System.out.println("Los operarios abandonan los robots");
         
         gestor.extraerOperadoresDeCadenaDeMontaje(
             this.dashBoard.getCadenaMontajeTutismos(), 

@@ -1,14 +1,13 @@
 package vehiculos;
 
-
 /**
- * Write a description of class Deportivo here.
- *
- * @author ffraga15
- * @version 1.0
+ * Clase que representa un vehiculo de tipo deportivo con dos plazas.
  */
 public class Deportivo extends Vehiculo
 {
+    /**
+     * Constructor de la clase que inicializa un deportivo con sus componentes especificos.
+     */
     public Deportivo(
         double peso, 
         double pesoMaximo, 
@@ -19,7 +18,7 @@ public class Deportivo extends Vehiculo
     )
     {
         super(
-            2, 
+            2, // Los deportivos por defecto tienen 2 puertas.
             peso, 
             pesoMaximo, 
             color, 

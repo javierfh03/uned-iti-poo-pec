@@ -1,20 +1,19 @@
 package vehiculos;
 
-
 /**
- * Write a description of class RuendaNormal here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa una rueda disenada para uso estandar y diario.
  */
 public class RuedaNormal extends Rueda
 {
+    /**
+     * Constructor de la clase que inicializa las dimensiones y capacidades de la rueda normal.
+     */
     public RuedaNormal(
         int ancho, 
         int diametroLlantaPulgadas, 
         int indiceCargaKg, 
         int codigoVelocidadKmH
-        )
+    )
     {
         super(ancho, diametroLlantaPulgadas, indiceCargaKg, codigoVelocidadKmH);
     }

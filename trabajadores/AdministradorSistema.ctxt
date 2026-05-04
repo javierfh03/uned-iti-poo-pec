@@ -1,10 +1,13 @@
 #BlueJ class context
 comment0.target=AdministradorSistema
-comment0.text=\n\ Write\ a\ description\ of\ class\ AdministradorSistema\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ representa\ al\ administrador\ del\ sistema\ encargado\ de\ restaurar\ el\ software.\n
 comment1.params=nombre\ apellidos\ dni\ direccion\ numeroSeguridadSocial\ salario\ fechaIngreso
 comment1.target=AdministradorSistema(java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ double,\ java.time.LocalDate)
+comment1.text=\n\ Constructor\ de\ la\ clase\ con\ los\ datos\ necesarios\ para\ registrar\ al\ administrador.\n
 comment2.params=
 comment2.target=void\ arreglarGestion()
+comment2.text=\n\ Metodo\ que\ simula\ el\ tiempo\ necesario\ para\ arreglar\ fallos\ en\ el\ sistema\ de\ gestion.\n
 comment3.params=
 comment3.target=void\ arreglarMontaje()
+comment3.text=\n\ Metodo\ que\ simula\ el\ tiempo\ necesario\ para\ restaurar\ el\ funcionamiento\ de\ las\ cadenas\ de\ montaje.\n
 numComments=4

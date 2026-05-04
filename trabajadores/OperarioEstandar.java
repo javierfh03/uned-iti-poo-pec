@@ -3,13 +3,13 @@ package trabajadores;
 import java.time.LocalDate;
 
 /**
- * Write a description of class OperarioEstandar here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa a un trabajador de tipo operario estandar.
  */
 public class OperarioEstandar extends Operario
 {
+    /**
+     * Constructor de la clase con los datos que nos interesa almacenar del operario estandar.
+     */
     public OperarioEstandar(
         String nombre, 
         String apellidos, 
@@ -32,7 +32,29 @@ public class OperarioEstandar extends Operario
         this.numeroMontajesRealizados = this.MONTAJES_OPERARIO_ESTANDAR;
     }
     
-    public int getTiempoDedicacion() {
+    /**
+     * Metodo que regresa el tiempo de dedicacion del operario estandar (3 segundos).
+     */
+    @Override
+    public int getTiempoDedicacion() 
+    {
         return 3 * 1000;
+    }
+    
+    /**
+     * Metodo que crea una instancia de OperarioEficiente a partir de los datos 
+     * del operario estandar actual para simular un ascenso.
+     */
+    public OperarioEficiente ascenderOperarioEficiente() 
+    {
+        return new OperarioEficiente(
+            this.getNombre(),
+            this.getApellidos(),
+            this.getDni(),
+            this.getDireccion(),
+            this.getNumeroSeguridadSocial(),
+            this.getSalario(),
+            this.getFechaIngreso()
+        );
     }
 }

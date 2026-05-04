@@ -1,8 +1,10 @@
 #BlueJ class context
 comment0.target=OperarioEficiente
-comment0.text=\n\ Write\ a\ description\ of\ class\ OperarioEfeciente\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ representa\ a\ un\ trabajador\ de\ tipo\ operario\ eficiente.\n
 comment1.params=nombre\ apellidos\ dni\ direccion\ numeroSeguridadSocial\ salario\ fechaIngreso
 comment1.target=OperarioEficiente(java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ double,\ java.time.LocalDate)
+comment1.text=\n\ Constructor\ de\ la\ clase\ con\ los\ datos\ que\ nos\ interesa\ almacenar\ del\ operario\ eficiente.\n
 comment2.params=
 comment2.target=int\ getTiempoDedicacion()
+comment2.text=\n\ Metodo\ que\ regresa\ el\ tiempo\ de\ dedicacion\ del\ operario\ eficiente\ (1\ segundo).\n
 numComments=3

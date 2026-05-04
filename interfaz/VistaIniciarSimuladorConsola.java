@@ -56,6 +56,13 @@ public class VistaIniciarSimuladorConsola extends Vista
                     this.almacen,
                     this.dashBoard
                 );
+                
+            case 3:
+                return new VistaSimuladorMuyComplejaConsola(
+                    this.gestionTrabjadores,
+                    this.almacen,
+                    this.dashBoard
+                );
             case 0:
                 return new VistaMenuPrincipalConsola(
                     this.gestionTrabjadores,

@@ -1,12 +1,16 @@
 #BlueJ class context
 comment0.target=Operario
-comment0.text=\n\ Write\ a\ description\ of\ class\ Operario\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ abstracta\ que\ representa\ a\ un\ trabajador\ de\ tipo\ operario.\n
 comment1.params=nombre\ apellidos\ dni\ direccion\ numeroSeguridadSocial\ salario\ fechaIngreso
 comment1.target=Operario(java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ double,\ java.time.LocalDate)
-comment2.params=
-comment2.target=void\ aumentarNumeroMontajesRealizados()
+comment1.text=\n\ Constructor\ de\ la\ clase\ con\ los\ datos\ que\ nos\ interesa\ almacenar\ del\ operario.\n
+comment2.params=numeroMontajesRealizados
+comment2.target=void\ setNumeroMontajesRealizados(int)
+comment2.text=\n\ Metodo\ que\ permite\ establecer\ o\ actualizar\ el\ numero\ de\ montajes\ realizados.\n
 comment3.params=
 comment3.target=int\ getNumeroMontajesRealizados()
+comment3.text=\n\ Metodo\ que\ obtiene\ el\ numero\ de\ montajes\ realizados\ por\ el\ operario.\n
 comment4.params=
 comment4.target=java.lang.String\ toString()
+comment4.text=\n\ Metodo\ que\ transforma\ todos\ los\ datos\ del\ trabajador\ en\ String.\n\ Se\ sobrescribe\ para\ mostrar\ los\ montajes\ realizados\ por\ el\ trabajador.\n
 numComments=5

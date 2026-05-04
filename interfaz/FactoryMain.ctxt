@@ -3,6 +3,7 @@ comment0.target=FactoryMain
 comment0.text=\n\ Write\ a\ description\ of\ class\ FactoryMain\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
 comment1.params=
 comment1.target=FactoryMain()
+comment1.text=\n\ Constructor\ de\ la\ factoria\ principal,\ inicializa\ el\ programa\ para\ que\ los\ datos\ se\ gestionen\ en\ memoria.\n
 comment2.params=
 comment2.target=void\ ejecutarAplicacion()
 numComments=3

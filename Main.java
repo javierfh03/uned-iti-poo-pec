@@ -1,13 +1,13 @@
 import interfaz.FactoryMain;
 
 /**
- * Write a description of class Main here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase inicial del programa.
  */
 public class Main
 {
+    /**
+     * Metodo de java que ejecuta la aplicacion.
+     */
     public static void main(String[] args) {
         (new FactoryMain()).ejecutarAplicacion();
     }

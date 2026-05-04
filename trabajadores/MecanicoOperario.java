@@ -3,13 +3,15 @@ package trabajadores;
 import java.time.LocalDate;
 
 /**
- * Write a description of class MecanicoOperario here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase abstracta que representa a trabajadores de tipo mecanico y operario.
+ * Contiene el metodo de tiempo de dedicacion para que todas las clases hijas
+ * reescriban el metodo.
  */
 public abstract class MecanicoOperario extends Trabajador
 {
+    /**
+     * Constructor de la clase con los datos que nos interesa almacenar del trabajador.
+     */
     public MecanicoOperario(
         String nombre,
         String apellidos,
@@ -31,5 +33,9 @@ public abstract class MecanicoOperario extends Trabajador
         );
     }
     
+    /**
+     * Metodo que obtiene el tiempo de dedicacion de trabajadores que contengan
+     * un tiempo de dedicaccion para terminar una tarea.
+     */
     public abstract int getTiempoDedicacion();
 }

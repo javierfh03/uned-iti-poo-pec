@@ -31,7 +31,7 @@ public class VistaObtenerTrabajadoresConsola extends Vista
         
         System.out.println("Listado de trabajadores almacenados");
         System.out.println("-----------------------------------");
-        for (Trabajador trabajador : this.gestionTrabjadores.obtenerTodos())
+        for (Trabajador trabajador : this.gestionTrabjadores.obtenerTodosLosTrabajadores())
         {
             System.out.print(String.format("%s \n\n", trabajador.toString()));
         }

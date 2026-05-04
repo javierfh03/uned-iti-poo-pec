@@ -4,13 +4,10 @@ import montaje.CadenaMontaje;
 import vehiculos.Turismo;
 import vehiculos.Deportivo;
 import vehiculos.Furgoneta;
-
+import montaje.HistoricoVehiculosMemoria;
 
 /**
- * Write a description of class DashBoardMemoria here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que implementa el panel de control para gestionar las cadenas de montaje en memoria.
  */
 public class DashBoardMemoria implements DashBoard
 {
@@ -18,23 +15,38 @@ public class DashBoardMemoria implements DashBoard
     private CadenaMontaje<Deportivo> cadenaMontajeDeportivos;
     private CadenaMontaje<Furgoneta> cadenaMontajeFurgonetas;
     
+    /**
+     * Constructor de la clase que inicializa las cadenas de montaje con su respectivo historico.
+     */
     public DashBoardMemoria()
     {
-        this.cadenaMontajeTutismos = new CadenaMontaje<Turismo>();
-        this.cadenaMontajeDeportivos = new CadenaMontaje<Deportivo>();
-        this.cadenaMontajeFurgonetas = new CadenaMontaje<Furgoneta>();
+        this.cadenaMontajeTutismos = new CadenaMontaje<Turismo>(new HistoricoVehiculosMemoria());
+        this.cadenaMontajeDeportivos = new CadenaMontaje<Deportivo>(new HistoricoVehiculosMemoria());
+        this.cadenaMontajeFurgonetas = new CadenaMontaje<Furgoneta>(new HistoricoVehiculosMemoria());
     }
     
+    /**
+     * Metodo que devuelve la referencia a la cadena de turismos.
+     */
+    @Override
     public CadenaMontaje<Turismo> getCadenaMontajeTutismos()
     {
         return this.cadenaMontajeTutismos;
     }    
     
+    /**
+     * Metodo que devuelve la referencia a la cadena de deportivos.
+     */
+    @Override
     public CadenaMontaje<Deportivo> getCadenaMontajeDeportivos()
     {
         return this.cadenaMontajeDeportivos;
     }
     
+    /**
+     * Metodo que devuelve la referencia a la cadena de furgonetas.
+     */
+    @Override
     public CadenaMontaje<Furgoneta> getCadenaMontajeFurgonetas()
     {
         return this.cadenaMontajeFurgonetas;

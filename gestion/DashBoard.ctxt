@@ -1,10 +1,13 @@
 #BlueJ class context
 comment0.target=DashBoard
-comment0.text=\n\ Write\ a\ description\ of\ interface\ DashBoard\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Interfaz\ que\ define\ los\ accesos\ a\ las\ diferentes\ cadenas\ de\ montaje.\n
 comment1.params=
 comment1.target=montaje.CadenaMontaje\ getCadenaMontajeTutismos()
+comment1.text=\n\ Metodo\ que\ obtiene\ la\ cadena\ de\ montaje\ asignada\ a\ turismos.\n
 comment2.params=
 comment2.target=montaje.CadenaMontaje\ getCadenaMontajeDeportivos()
+comment2.text=\n\ Metodo\ que\ obtiene\ la\ cadena\ de\ montaje\ asignada\ a\ deportivos.\n
 comment3.params=
 comment3.target=montaje.CadenaMontaje\ getCadenaMontajeFurgonetas()
+comment3.text=\n\ Metodo\ que\ obtiene\ la\ cadena\ de\ montaje\ asignada\ a\ furgonetas.\n
 numComments=4

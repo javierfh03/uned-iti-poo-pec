@@ -1,14 +1,19 @@
 #BlueJ class context
 comment0.target=Motor
-comment0.text=\n\ Write\ a\ description\ of\ class\ Motor\ here.\n\n\ @author\ ffraga15\n\ @version\ 1.0\n
+comment0.text=\n\ Clase\ abstracta\ que\ define\ las\ caracteristicas\ base\ de\ un\ motor.\n
 comment1.params=cilindarda\ potencia\ numeroCilindros
 comment1.target=Motor(double,\ double,\ int)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ la\ cilindrada,\ potencia\ y\ numero\ de\ cilindros\ del\ motor.\n
 comment2.params=
 comment2.target=double\ getCilindrada()
+comment2.text=\n\ Metodo\ que\ retorna\ la\ cilindrada\ del\ motor.\n
 comment3.params=
 comment3.target=double\ getPotencia()
+comment3.text=\n\ Metodo\ que\ retorna\ la\ potencia\ del\ motor\ en\ caballos\ de\ vapor\ (CV).\n
 comment4.params=
 comment4.target=int\ getNumeroCilindros()
+comment4.text=\n\ Metodo\ que\ retorna\ el\ numero\ de\ cilindros\ del\ motor.\n
 comment5.params=
 comment5.target=java.lang.String\ toString()
+comment5.text=\n\ Metodo\ que\ genera\ una\ representacion\ en\ texto\ de\ las\ especificaciones\ del\ motor.\n
 numComments=6

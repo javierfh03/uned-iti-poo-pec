@@ -1,8 +1,13 @@
 #BlueJ class context
 comment0.target=MecanicoEstandar
-comment0.text=\n\ Write\ a\ description\ of\ class\ MecanicoEstandar\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ representa\ a\ un\ mecanico\ con\ experiencia\ estandar\ y\ tiempos\ de\ reparacion\ variables.\n
 comment1.params=nombre\ apellidos\ dni\ direccion\ numeroSeguridadSocial\ salario\ fechaIngreso
 comment1.target=MecanicoEstandar(java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ double,\ java.time.LocalDate)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ a\ un\ mecanico\ sin\ experiencia\ previa\ acumulada.\n
 comment2.params=
 comment2.target=int\ getTiempoDedicacion()
-numComments=3
+comment2.text=\n\ Metodo\ que\ retorna\ un\ tiempo\ de\ dedicacion\ aleatorio\ entre\ 2\ y\ 5\ segundos.\n
+comment3.params=
+comment3.target=MecanicoEficiente\ ascenderMecanicoExperto()
+comment3.text=\n\ Metodo\ que\ crea\ una\ instancia\ de\ MecanicoExperto\ a\ partir\ de\ los\ datos\ \n\ del\ mecanico\ estandar\ actual\ para\ simular\ un\ ascenso\ por\ experiencia.\n
+numComments=4

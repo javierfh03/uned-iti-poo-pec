@@ -3,15 +3,14 @@ package gestion;
 import montaje.CadenaMontaje;
 import trabajadores.Operario;
 
-
 /**
- * Write a description of class SchedulerSimple here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa un programador de tareas basico sin simulacion de fallos.
  */
 public class SchedulerSimple extends Scheduler
 {
+    /**
+     * Constructor de la clase que inyecta las dependencias al programador simple.
+     */
     public SchedulerSimple(
         GestionTrabajadores gestionTrabajadores, 
         Almacen almacen,
@@ -25,6 +24,9 @@ public class SchedulerSimple extends Scheduler
         );
     }
     
+    /**
+     * Metodo que avanza un paso de montaje sin introducir probabilidades de error.
+     */
     protected void ejecutarMontaje(CadenaMontaje cadenaMontaje) 
     {
         cadenaMontaje.ejecutarPaso();

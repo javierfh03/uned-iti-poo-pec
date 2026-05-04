@@ -19,6 +19,9 @@ public class FactoryMain
     private Almacen almacen;
     private DashBoard dashBoard;
     
+    /**
+     * Constructor de la factoria principal, inicializa el programa para que los datos se gestionen en memoria.
+     */
     public FactoryMain() 
     {
         this.gestionTrabjadores = new GestionTrabajadoresMemoria();

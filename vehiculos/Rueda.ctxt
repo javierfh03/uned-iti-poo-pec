@@ -1,16 +1,22 @@
 #BlueJ class context
 comment0.target=Rueda
-comment0.text=\n\ Write\ a\ description\ of\ class\ Rueda\ here.\n\n\ @author\ ffraga15\n\ @version\ 1.0\n
+comment0.text=\n\ Clase\ abstracta\ que\ define\ las\ propiedades\ fisicas\ y\ limites\ de\ una\ rueda.\n
 comment1.params=ancho\ diametroLlantaPulgadas\ indiceCargaKg\ codigoVelocidadKmH
 comment1.target=Rueda(int,\ int,\ int,\ int)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ las\ dimensiones\ y\ capacidades\ de\ la\ rueda.\n
 comment2.params=
 comment2.target=int\ getAncho()
+comment2.text=\n\ Metodo\ que\ retorna\ el\ ancho\ de\ la\ rueda\ en\ milimetros.\n
 comment3.params=
 comment3.target=int\ getDiametroLlantaPulgadas()
+comment3.text=\n\ Metodo\ que\ retorna\ el\ diametro\ de\ la\ llanta\ en\ pulgadas.\n
 comment4.params=
 comment4.target=int\ getIndiceCargaKg()
+comment4.text=\n\ Metodo\ que\ retorna\ el\ indice\ de\ carga\ maxima\ que\ soporta\ la\ rueda.\n
 comment5.params=
 comment5.target=int\ getCodigoVelocidadKmH()
+comment5.text=\n\ Metodo\ que\ retorna\ el\ codigo\ de\ velocidad\ maxima\ permitida\ en\ Km/h.\n
 comment6.params=
 comment6.target=java.lang.String\ toString()
+comment6.text=\n\ Metodo\ que\ genera\ una\ representacion\ en\ texto\ de\ las\ especificaciones\ de\ la\ rueda.\n
 numComments=7

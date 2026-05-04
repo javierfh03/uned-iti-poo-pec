@@ -1,6 +1,7 @@
 #BlueJ class context
 comment0.target=Gasolina
-comment0.text=\n\ Write\ a\ description\ of\ class\ Gasolina\ here.\n\n\ @author\ ffraga15\n\ @version\ 1.0\n
+comment0.text=\n\ Clase\ que\ representa\ un\ motor\ de\ tipo\ gasolina.\n
 comment1.params=cilindarda\ potencia\ numeroCilindros
 comment1.target=Gasolina(double,\ double,\ int)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ las\ propiedades\ del\ motor\ de\ gasolina.\n
 numComments=2

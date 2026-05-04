@@ -1,6 +1,7 @@
 #BlueJ class context
 comment0.target=RuedaDeportiva
-comment0.text=\n\ Write\ a\ description\ of\ class\ RuedaDeportiva\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ representa\ una\ rueda\ disenada\ para\ uso\ deportivo\ y\ altas\ velocidades.\n
 comment1.params=ancho\ diametroLlantaPulgadas\ indiceCargaKg\ codigoVelocidadKmH
 comment1.target=RuedaDeportiva(int,\ int,\ int,\ int)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ las\ dimensiones\ y\ capacidades\ de\ la\ rueda\ deportiva.\n
 numComments=2

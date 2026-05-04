@@ -1,10 +1,16 @@
 #BlueJ class context
 comment0.target=Mecanico
-comment0.text=\n\ Write\ a\ description\ of\ class\ Mecanico\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ abstracta\ que\ representa\ el\ perfil\ de\ un\ mecanico\ encargado\ de\ reparaciones\ en\ la\ fabrica.\n
 comment1.params=nombre\ apellidos\ dni\ direccion\ numeroSeguridadSocial\ salario\ fechaIngreso
 comment1.target=Mecanico(java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ double,\ java.time.LocalDate)
-comment2.params=
-comment2.target=int\ getNumeroReparacionesRealizas()
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ el\ historial\ de\ reparaciones\ del\ mecanico.\n
+comment2.params=numeroReparacionesRealizadas
+comment2.target=void\ setNumeroReparacionesRealizas(int)
+comment2.text=\n\ Metodo\ que\ establece\ el\ numero\ de\ reparaciones\ del\ mecanico.\n
 comment3.params=
-comment3.target=java.lang.String\ toString()
-numComments=4
+comment3.target=int\ getNumeroReparacionesRealizas()
+comment3.text=\n\ Metodo\ que\ retorna\ el\ total\ de\ reparaciones\ efectuadas\ por\ el\ mecanico.\n
+comment4.params=
+comment4.target=java.lang.String\ toString()
+comment4.text=\n\ Metodo\ que\ genera\ una\ cadena\ de\ texto\ con\ los\ datos\ del\ mecanico\ y\ su\ numero\ de\ reparaciones.\n
+numComments=5

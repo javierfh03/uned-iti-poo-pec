@@ -1,11 +1,7 @@
 package vehiculos;
 
-
 /**
- * Write a description of class Motor here.
- *
- * @author ffraga15
- * @version 1.0
+ * Clase abstracta que define las caracteristicas base de un motor.
  */
 public abstract class Motor
 {
@@ -13,6 +9,9 @@ public abstract class Motor
     protected double potencia;
     protected int numeroCilindros;
     
+    /**
+     * Constructor de la clase que inicializa la cilindrada, potencia y numero de cilindros del motor.
+     */
     public Motor (double cilindarda, double potencia, int numeroCilindros) 
     {
         this.cilindarda = cilindarda;
@@ -20,18 +19,33 @@ public abstract class Motor
         this.numeroCilindros = numeroCilindros;
     }
     
-    public double getCilindrada() {
+    /**
+     * Metodo que retorna la cilindrada del motor.
+     */
+    public double getCilindrada() 
+    {
         return this.cilindarda;
     }
 
-    public double getPotencia() {
+    /**
+     * Metodo que retorna la potencia del motor en caballos de vapor (CV).
+     */
+    public double getPotencia() 
+    {
         return this.potencia;
     }
 
-    public int getNumeroCilindros() {
+    /**
+     * Metodo que retorna el numero de cilindros del motor.
+     */
+    public int getNumeroCilindros() 
+    {
         return this.numeroCilindros;
     }
 
+    /**
+     * Metodo que genera una representacion en texto de las especificaciones del motor.
+     */
     public String toString() 
     {
         return String.format(

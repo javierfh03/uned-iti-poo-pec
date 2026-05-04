@@ -1,8 +1,10 @@
 #BlueJ class context
 comment0.target=MecanicoOperario
-comment0.text=\n\ Write\ a\ description\ of\ class\ MecanicoOperario\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ abstracta\ que\ representa\ a\ trabajadores\ de\ tipo\ mecanico\ y\ operario.\n\ Contiene\ el\ metodo\ de\ tiempo\ de\ dedicacion\ para\ que\ todas\ las\ clases\ hijas\n\ reescriban\ el\ metodo.\n
 comment1.params=nombre\ apellidos\ dni\ direccion\ numeroSeguridadSocial\ salario\ fechaIngreso
 comment1.target=MecanicoOperario(java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ double,\ java.time.LocalDate)
+comment1.text=\n\ Constructor\ de\ la\ clase\ con\ los\ datos\ que\ nos\ interesa\ almacenar\ del\ trabajador.\n
 comment2.params=
 comment2.target=int\ getTiempoDedicacion()
+comment2.text=\n\ Metodo\ que\ obtiene\ el\ tiempo\ de\ dedicacion\ de\ trabajadores\ que\ contengan\n\ un\ tiempo\ de\ dedicaccion\ para\ terminar\ una\ tarea.\n
 numComments=3

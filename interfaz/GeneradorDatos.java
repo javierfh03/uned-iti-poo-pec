@@ -20,6 +20,7 @@ import vehiculos.RuedaDeportiva;
 import java.time.LocalDate;
 import trabajadores.MecanicoEstandar;
 import trabajadores.MecanicoEficiente;
+import trabajadores.AdministradorSistema;
 
 /**
  * Write a description of class GenerarDatos here.
@@ -36,6 +37,7 @@ public class GeneradorDatos
         GeneradorDatos.inyectarOperariosEstandar(gestionTrabajadores);
         GeneradorDatos.inyectarOperariosEficientes(gestionTrabajadores);
         GeneradorDatos.inyectarGestoresPlanta(gestionTrabajadores);
+        GeneradorDatos.inyectarAdministradoresDeSistema(gestionTrabajadores);
         GeneradorDatos.inyectarMotores(almacen);
         GeneradorDatos.inyectarRuedas(almacen);
         GeneradorDatos.inyectarTapicerias(almacen);
@@ -55,9 +57,22 @@ public class GeneradorDatos
         ));
     }
     
+    private static void inyectarAdministradoresDeSistema(GestionTrabajadores gestionTrabajadores)
+    {
+        gestionTrabajadores.agregar(new AdministradorSistema(
+            "Fari",
+            "Jimenez Garcia",
+            "92929292F",
+            "Calle Fari 19",
+            "SS012",
+            3000,
+            LocalDate.of(2026, 1, 1)
+        ));
+    }
+    
     private static void inyectarMecanicosEstandar(GestionTrabajadores gestionTrabajadores)
     {
-        gestionTrabajadores.agregar(new MecanicoEstandar(
+        MecanicoEstandar mecanicoCercaDeAscender = new MecanicoEstandar(
             "Javier",
             "Ibarra",
             "12345672Z",
@@ -65,7 +80,13 @@ public class GeneradorDatos
             "SS231",
             1500,
             LocalDate.of(2026, 1, 10)
-        ));
+        );
+        
+        mecanicoCercaDeAscender.setNumeroReparacionesRealizas(
+            MecanicoEstandar.REPARACIONES_MECANICO_EFICIENTE - 1
+        );
+        
+        gestionTrabajadores.agregar(mecanicoCercaDeAscender);
 
         gestionTrabajadores.agregar(new MecanicoEstandar(
             "Francico",
@@ -104,7 +125,7 @@ public class GeneradorDatos
     
     private static void inyectarOperariosEstandar(GestionTrabajadores gestionTrabajadores)
     {
-        gestionTrabajadores.agregar(new OperarioEstandar(
+        OperarioEstandar operarioCercaDeAscender = new OperarioEstandar(
             "Juan",
             "Perez Garcia",
             "12345678A",
@@ -112,7 +133,13 @@ public class GeneradorDatos
             "SS001",
             1500,
             LocalDate.of(2026, 1, 10)
-        ));
+        );
+        
+        operarioCercaDeAscender.setNumeroMontajesRealizados(
+            OperarioEstandar.MONTAJES_OPERARIO_EFICIENTE - 1
+        );
+        
+        gestionTrabajadores.agregar(operarioCercaDeAscender);
 
         gestionTrabajadores.agregar(new OperarioEstandar(
             "Carlos",

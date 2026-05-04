@@ -8,12 +8,11 @@ import vehiculos.Vehiculo;
 import trabajadores.Operario;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Random;
+import javax.naming.ServiceUnavailableException;
 
 /**
- * Write a description of class Scheduler here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase abstracta que define el comportamiento base para programar tareas en las cadenas.
  */
 public abstract class Scheduler
 {
@@ -22,6 +21,9 @@ public abstract class Scheduler
     protected boolean trabajadoresListos;
     protected DashBoard dashBoard;
     
+    /**
+     * Constructor de la clase que inicializa las dependencias necesarias para orquestar la planta.
+     */
     public Scheduler(
         GestionTrabajadores gestionTrabajadores, 
         Almacen almacen,
@@ -34,20 +36,45 @@ public abstract class Scheduler
         this.trabajadoresListos = false;
     }
     
-    protected abstract void ejecutarMontaje(CadenaMontaje cadenaMontaje);
+    /**
+     * Metodo abstracto que delega la logica especifica de ejecucion del montaje a las subclases.
+     */
+    protected abstract void ejecutarMontaje(CadenaMontaje cadenaMontaje) throws IllegalStateException, ServiceUnavailableException;
     
-    public void ejecutarMontajeTurismo()
+    /**
+     * Metodo que solicita el inicio del montaje en la cadena de turismos.
+     */
+    public void ejecutarMontajeTurismo() throws IllegalStateException, ServiceUnavailableException
     {
         this.ejecutarMontaje(this.dashBoard.getCadenaMontajeTutismos());
     }
     
-    public void ejecutarMontajeDeportivo()
+    /**
+     * Metodo que solicita el inicio del montaje en la cadena de deportivos.
+     */
+    public void ejecutarMontajeDeportivo() throws IllegalStateException, ServiceUnavailableException
     {
         this.ejecutarMontaje(this.dashBoard.getCadenaMontajeDeportivos());
     }
     
-    public void ejecutarMontajeFurgonetas()
+    /**
+     * Metodo que solicita el inicio del montaje en la cadena de furgonetas.
+     */
+    public void ejecutarMontajeFurgonetas() throws IllegalStateException, ServiceUnavailableException
     {
         this.ejecutarMontaje(this.dashBoard.getCadenaMontajeFurgonetas());
+    }
+    
+    /**
+     * Metodo que introduce un fallo aleatorio en la cinta transportadora con una probabilidad del 30%.
+     */
+    protected void simularErrorEnCadena() throws IllegalStateException
+    {
+        Random random = new Random();
+        
+        if (random.nextInt(100) < 30) 
+        {
+            throw new IllegalStateException("La cinta se acaba de estropear");
+        }
     }
 }

@@ -5,6 +5,7 @@ import vehiculos.Vehiculo;
 import vehiculos.Turismo;
 import vehiculos.Deportivo;
 import vehiculos.Furgoneta;
+import vehiculos.EstadoVehiculo;
 import gestion.GestionTrabajadores;
 import gestion.Almacen;
 import gestion.DashBoard;
@@ -77,6 +78,11 @@ public class VistaFiltrarVehiculosConsola extends Vista
         for (Vehiculo vehiculo : this.almacen.obtenerVehiculos()) {
             boolean coincidencia = false;
             boolean esTipoCorrecto = false;
+            
+            if (vehiculo.getEstadoVehiculo() != EstadoVehiculo.COMPLETO)
+            {
+                continue;
+            }
 
             if (tipoSeleccionado == 1 && vehiculo instanceof Turismo)
             {

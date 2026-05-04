@@ -1,8 +1,10 @@
 #BlueJ class context
 comment0.target=SchedulerSimple
-comment0.text=\n\ Write\ a\ description\ of\ class\ SchedulerSimple\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ representa\ un\ programador\ de\ tareas\ basico\ sin\ simulacion\ de\ fallos.\n
 comment1.params=gestionTrabajadores\ almacen\ dashBoard
 comment1.target=SchedulerSimple(GestionTrabajadores,\ Almacen,\ DashBoard)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inyecta\ las\ dependencias\ al\ programador\ simple.\n
 comment2.params=cadenaMontaje
 comment2.target=void\ ejecutarMontaje(montaje.CadenaMontaje)
+comment2.text=\n\ Metodo\ que\ avanza\ un\ paso\ de\ montaje\ sin\ introducir\ probabilidades\ de\ error.\n
 numComments=3

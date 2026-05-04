@@ -1,17 +1,15 @@
 package gestion;
 
 import montaje.CadenaMontaje;
-import java.util.Random;
-import trabajadores.Operario;
 
 /**
- * Write a description of class SchedulerComplejo here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa un programador de tareas capaz de simular averias en la cinta.
  */
 public class SchedulerComplejo extends Scheduler
 {
+    /**
+     * Constructor de la clase que inyecta las dependencias al programador complejo.
+     */
     public SchedulerComplejo(
         GestionTrabajadores gestionTrabajadores, 
         Almacen almacen,
@@ -25,15 +23,13 @@ public class SchedulerComplejo extends Scheduler
         );
     }
     
-    protected void ejecutarMontaje(CadenaMontaje cadenaMontaje) 
+    /**
+     * Metodo que ejecuta un paso en la cadena verificando primero posibles fallos mecanicos.
+     */
+    @Override
+    protected void ejecutarMontaje(CadenaMontaje cadenaMontaje) throws IllegalStateException
     {
-        Random random = new Random();
-        
-        if (random.nextInt(100) < 30) 
-        {
-            throw new IllegalStateException("La cinta se acaba de estropear");
-        }
-        
+        this.simularErrorEnCadena();
         cadenaMontaje.ejecutarPaso();
     }
 }
