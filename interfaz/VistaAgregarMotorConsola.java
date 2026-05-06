@@ -1,5 +1,5 @@
 package interfaz;
-
+ 
 import java.util.Scanner;
 import vehiculos.Motor;
 import vehiculos.Electrico;
@@ -8,15 +8,15 @@ import vehiculos.Hibrido;
 import gestion.Almacen;
 import gestion.GestionTrabajadores;
 import gestion.DashBoard;
-
+ 
 /**
- * Write a description of class VistaAgregarMotorConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa la vista de consola para agregar un nuevo motor al almacen.
  */
 public class VistaAgregarMotorConsola extends Vista
 {
+    /**
+     * Constructor de la clase que inicializa la vista de agregar motor con los gestores del sistema.
+     */
     public VistaAgregarMotorConsola(
         GestionTrabajadores gestionTrabjadores, 
         Almacen almacen,
@@ -26,6 +26,10 @@ public class VistaAgregarMotorConsola extends Vista
         super(gestionTrabjadores, almacen, dashBoard);
     }
     
+    /**
+     * Metodo que muestra por consola las opciones de tipos de motor disponibles para agregar.
+     */
+    @Override
     public void pintarVista()
     {
         System.out.print("\u000C");
@@ -39,11 +43,15 @@ public class VistaAgregarMotorConsola extends Vista
         System.out.println("Selecciona tipo de motor [1-3]: ");
     }
     
+    /**
+     * Metodo que recoge los datos del motor por consola y lo agrega al almacen.
+     */
+    @Override
     public Vista manejarEntrada() {
         Scanner escaner = new Scanner(System.in);
         int opcion = escaner.nextInt();
         escaner.nextLine();
-
+ 
         if (opcion >= 1 && opcion <= 3) {
             System.out.print("- Cilindrada (cc): ");
             double cilindrada = escaner.nextDouble();
@@ -58,7 +66,7 @@ public class VistaAgregarMotorConsola extends Vista
             System.out.print("\n");
             
             escaner.nextLine();
-
+ 
             switch (opcion) {
                 case 1:
                     this.almacen.agregarMotor(
@@ -76,11 +84,11 @@ public class VistaAgregarMotorConsola extends Vista
                     );
                     break;
             }
-
+ 
             System.out.print("Nuevo motor agregado al almacen, pulse intro para continuar");
             escaner.nextLine();
         }
-
+ 
         return new VistaAgregarComponenteConsola(
             this.gestionTrabjadores,
             this.almacen,

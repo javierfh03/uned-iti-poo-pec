@@ -1,6 +1,7 @@
 #BlueJ class context
 comment0.target=VistaSimuladorMuyComplejaConsola
-comment0.text=\n\ Write\ a\ description\ of\ class\ VistaSimuladorMuyComplejaConsola\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ representa\ la\ vista\ del\ simulador\ de\ montaje\ con\ dificultad\ muy\ compleja.\n
 comment1.params=gestionTrabjadores\ almacen\ dashBoard
 comment1.target=VistaSimuladorMuyComplejaConsola(gestion.GestionTrabajadores,\ gestion.Almacen,\ gestion.DashBoard)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ el\ simulador\ muy\ complejo\ con\ un\ SchedulerMuyComplejo.\n
 numComments=2

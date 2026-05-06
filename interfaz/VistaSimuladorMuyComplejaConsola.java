@@ -1,18 +1,18 @@
 package interfaz;
-
+ 
 import gestion.GestionTrabajadores;
 import gestion.Almacen;
 import gestion.DashBoard;
 import gestion.SchedulerMuyComplejo;
-
+ 
 /**
- * Write a description of class VistaSimuladorMuyComplejaConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa la vista del simulador de montaje con dificultad muy compleja.
  */
 public class VistaSimuladorMuyComplejaConsola extends VistaSimuladorConsola
 {
+    /**
+     * Constructor de la clase que inicializa el simulador muy complejo con un SchedulerMuyComplejo.
+     */
     public VistaSimuladorMuyComplejaConsola (
         GestionTrabajadores gestionTrabjadores, 
         Almacen almacen, 

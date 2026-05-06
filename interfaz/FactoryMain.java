@@ -1,17 +1,14 @@
 package interfaz;
-
+ 
 import gestion.GestionTrabajadoresMemoria;
 import gestion.AlmacenMemoria;
 import gestion.GestionTrabajadores;
 import gestion.Almacen;
 import gestion.DashBoard;
 import gestion.DashBoardMemoria;
-
+ 
 /**
- * Write a description of class FactoryMain here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que actua como factoria principal del sistema, inicializando las dependencias y ejecutando la aplicacion.
  */
 public class FactoryMain
 {
@@ -20,7 +17,7 @@ public class FactoryMain
     private DashBoard dashBoard;
     
     /**
-     * Constructor de la factoria principal, inicializa el programa para que los datos se gestionen en memoria.
+     * Constructor de la clase que inicializa los gestores de trabajadores, almacen y dashboard en memoria.
      */
     public FactoryMain() 
     {
@@ -29,6 +26,9 @@ public class FactoryMain
         this.dashBoard = new DashBoardMemoria();
     }
     
+    /**
+     * Metodo que inyecta los datos iniciales y ejecuta el bucle principal de la aplicacion de consola.
+     */
     public void ejecutarAplicacion()
     {
         GeneradorDatos.inyectarDatos(this.gestionTrabjadores, this.almacen);
@@ -39,6 +39,7 @@ public class FactoryMain
             this.dashBoard
         );
         
+        // Bucle para navegar entre las vistas
         while (true)
         {
             vistaActual.pintarVista();

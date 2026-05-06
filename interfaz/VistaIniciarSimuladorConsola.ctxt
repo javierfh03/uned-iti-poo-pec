@@ -1,10 +1,13 @@
 #BlueJ class context
 comment0.target=VistaIniciarSimuladorConsola
-comment0.text=\n\ Write\ a\ description\ of\ class\ VistaIniciarSImuladorConsola\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ representa\ la\ vista\ de\ consola\ para\ seleccionar\ la\ dificultad\ del\ simulador\ de\ montaje.\n
 comment1.params=gestionTrabjadores\ almacen\ dashBoard
 comment1.target=VistaIniciarSimuladorConsola(gestion.GestionTrabajadores,\ gestion.Almacen,\ gestion.DashBoard)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ la\ vista\ de\ iniciar\ simulador\ con\ los\ gestores\ del\ sistema.\n
 comment2.params=
 comment2.target=void\ pintarVista()
+comment2.text=\n\ Metodo\ que\ muestra\ por\ consola\ las\ opciones\ de\ dificultad\ del\ simulador.\n
 comment3.params=
 comment3.target=Vista\ manejarEntrada()
+comment3.text=\n\ Metodo\ que\ gestiona\ la\ entrada\ del\ usuario\ y\ retorna\ la\ vista\ del\ simulador\ con\ la\ dificultad\ seleccionada.\n
 numComments=4

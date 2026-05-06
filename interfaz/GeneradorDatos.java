@@ -1,5 +1,5 @@
 package interfaz;
-
+ 
 import gestion.GestionTrabajadores;
 import gestion.Almacen;
 import trabajadores.OperarioEstandar;
@@ -21,15 +21,15 @@ import java.time.LocalDate;
 import trabajadores.MecanicoEstandar;
 import trabajadores.MecanicoEficiente;
 import trabajadores.AdministradorSistema;
-
+ 
 /**
- * Write a description of class GenerarDatos here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que genera e inyecta los datos iniciales de trabajadores y componentes en el sistema.
  */
 public class GeneradorDatos
 {
+    /**
+     * Metodo estatico que inyecta todos los datos iniciales de trabajadores y componentes en los gestores proporcionados.
+     */
     public static void inyectarDatos(GestionTrabajadores gestionTrabajadores, Almacen almacen)
     {
         GeneradorDatos.inyectarMecanicosEficientes(gestionTrabajadores);
@@ -44,6 +44,9 @@ public class GeneradorDatos
         GeneradorDatos.inyectarVehiculos(almacen);
     }
     
+    /**
+     * Metodo estatico que inyecta los gestores de planta en el sistema de gestion de trabajadores.
+     */
     private static void inyectarGestoresPlanta(GestionTrabajadores gestionTrabajadores)
     {
         gestionTrabajadores.agregar(new GestorPlanta(
@@ -57,6 +60,9 @@ public class GeneradorDatos
         ));
     }
     
+    /**
+     * Metodo estatico que inyecta los administradores de sistema en el sistema de gestion de trabajadores.
+     */
     private static void inyectarAdministradoresDeSistema(GestionTrabajadores gestionTrabajadores)
     {
         gestionTrabajadores.agregar(new AdministradorSistema(
@@ -70,6 +76,9 @@ public class GeneradorDatos
         ));
     }
     
+    /**
+     * Metodo estatico que inyecta los mecanicos estandar en el sistema de gestion de trabajadores.
+     */
     private static void inyectarMecanicosEstandar(GestionTrabajadores gestionTrabajadores)
     {
         MecanicoEstandar mecanicoCercaDeAscender = new MecanicoEstandar(
@@ -82,12 +91,13 @@ public class GeneradorDatos
             LocalDate.of(2026, 1, 10)
         );
         
+        // Para simular ascenso.
         mecanicoCercaDeAscender.setNumeroReparacionesRealizas(
             MecanicoEstandar.REPARACIONES_MECANICO_EFICIENTE - 1
         );
         
         gestionTrabajadores.agregar(mecanicoCercaDeAscender);
-
+ 
         gestionTrabajadores.agregar(new MecanicoEstandar(
             "Francico",
             "Sombolai",
@@ -99,6 +109,9 @@ public class GeneradorDatos
         ));
     }
     
+    /**
+     * Metodo estatico que inyecta los mecanicos eficientes en el sistema de gestion de trabajadores.
+     */
     private static void inyectarMecanicosEficientes(GestionTrabajadores gestionTrabajadores)
     {
         gestionTrabajadores.agregar(new MecanicoEficiente(
@@ -110,7 +123,7 @@ public class GeneradorDatos
             1800,
             LocalDate.of(2026, 1, 10)
         ));
-
+ 
         gestionTrabajadores.agregar(new MecanicoEficiente(
             "Choche",
             "Jaka",
@@ -121,8 +134,10 @@ public class GeneradorDatos
             LocalDate.of(2026, 10, 4)
         ));
     }
-
-    
+ 
+    /**
+     * Metodo estatico que inyecta los operarios estandar en el sistema de gestion de trabajadores.
+     */
     private static void inyectarOperariosEstandar(GestionTrabajadores gestionTrabajadores)
     {
         OperarioEstandar operarioCercaDeAscender = new OperarioEstandar(
@@ -135,12 +150,13 @@ public class GeneradorDatos
             LocalDate.of(2026, 1, 10)
         );
         
+        // Para simular ascenso.
         operarioCercaDeAscender.setNumeroMontajesRealizados(
             OperarioEstandar.MONTAJES_OPERARIO_EFICIENTE - 1
         );
         
         gestionTrabajadores.agregar(operarioCercaDeAscender);
-
+ 
         gestionTrabajadores.agregar(new OperarioEstandar(
             "Carlos",
             "Lopez Martinez",
@@ -190,9 +206,12 @@ public class GeneradorDatos
             1530,
             LocalDate.of(2026, 4, 1)
         ));
-
+ 
     }
     
+    /**
+     * Metodo estatico que inyecta los operarios eficientes en el sistema de gestion de trabajadores.
+     */
     private static void inyectarOperariosEficientes(GestionTrabajadores gestionTrabajadores)
     {
         gestionTrabajadores.agregar(new OperarioEficiente(
@@ -204,7 +223,7 @@ public class GeneradorDatos
             1800,
             LocalDate.of(2016, 4, 1)
         ));
-
+ 
         gestionTrabajadores.agregar(new OperarioEficiente(
             "Miguel",
             "Fernandez Ruiz",
@@ -214,7 +233,7 @@ public class GeneradorDatos
             1850,
             LocalDate.of(2016, 4, 1)
         ));
-
+ 
         gestionTrabajadores.agregar(new OperarioEficiente(
             "Diego",
             "Navarro Ruiz",
@@ -256,20 +275,29 @@ public class GeneradorDatos
         ));
     }
     
+    /**
+     * Metodo estatico que inyecta los motores iniciales en el almacen.
+     */
     private static void inyectarMotores(Almacen almacen)
     {
         almacen.agregarMotor(new Gasolina(2.0, 150.0, 4));
         almacen.agregarMotor(new Hibrido(1.2, 90.0, 3));
         almacen.agregarMotor(new Electrico(4.0, 450.0, 8));
     }
-
+ 
+    /**
+     * Metodo estatico que inyecta las tapicerias iniciales en el almacen.
+     */
     private static void inyectarTapicerias(Almacen almacen)
     {
         almacen.agregarTapiceria(Tapiceria.ALCANTARA);
         almacen.agregarTapiceria(Tapiceria.CUERO);
         almacen.agregarTapiceria(Tapiceria.TELA);
     }
-
+ 
+    /**
+     * Metodo estatico que inyecta las ruedas iniciales en el almacen.
+     */
     private static void inyectarRuedas(Almacen almacen)
     {
         almacen.agregarRueda(new RuedaNormal(205, 16, 615, 210));
@@ -277,6 +305,9 @@ public class GeneradorDatos
         almacen.agregarRueda(new RuedaTodoterreno(285, 18, 1320, 170));    
     }
     
+    /**
+     * Metodo estatico que inyecta los vehiculos iniciales en el almacen.
+     */
     private static void inyectarVehiculos(Almacen almacen)
     {
         almacen.agregarVehiculo(
@@ -289,7 +320,7 @@ public class GeneradorDatos
                 new RuedaNormal(205, 16, 615, 210)
             )
         );
-
+ 
         almacen.agregarVehiculo(
             new Deportivo(
                 1250.0, 

@@ -1,5 +1,5 @@
 package interfaz;
-
+ 
 import java.util.Scanner;
 import gestion.GestionTrabajadoresMemoria;
 import gestion.AlmacenMemoria;
@@ -11,15 +11,15 @@ import trabajadores.Trabajador;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
-
+ 
 /**
- * Write a description of class VistaFiltrarOperariosConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa la vista de consola para filtrar operarios por productividad y orden alfabetico.
  */
 public class VistaFiltrarOperariosConsola extends Vista
 {
+    /**
+     * Constructor de la clase que inicializa la vista de filtrado de operarios con los gestores del sistema.
+     */
     public VistaFiltrarOperariosConsola (
         GestionTrabajadores gestionTrabjadores,
         Almacen almacen,
@@ -29,6 +29,10 @@ public class VistaFiltrarOperariosConsola extends Vista
         super(gestionTrabjadores, almacen, dashBoard);
     }
     
+    /**
+     * Metodo que muestra por consola la cabecera de la vista de filtrado de operarios.
+     */
+    @Override
     public void pintarVista()
     {
         System.out.print("\u000C");
@@ -36,6 +40,10 @@ public class VistaFiltrarOperariosConsola extends Vista
         System.out.println("-------------------\n");
     }
     
+    /**
+     * Metodo que solicita los criterios de filtrado al usuario y muestra los operarios que coinciden.
+     */
+    @Override
     public Vista manejarEntrada()
     {
         Scanner escaner = new Scanner(System.in);

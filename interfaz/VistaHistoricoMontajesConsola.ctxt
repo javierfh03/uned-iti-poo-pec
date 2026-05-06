@@ -1,11 +1,16 @@
 #BlueJ class context
 comment0.target=VistaHistoricoMontajesConsola
+comment0.text=\n\ Clase\ que\ representa\ la\ vista\ de\ consola\ para\ consultar\ el\ historial\ de\ montajes\ por\ cadena.\n
 comment1.params=gestionTrabjadores\ almacen\ dashBoard
 comment1.target=VistaHistoricoMontajesConsola(gestion.GestionTrabajadores,\ gestion.Almacen,\ gestion.DashBoard)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ la\ vista\ del\ historico\ de\ montajes\ con\ los\ gestores\ del\ sistema.\n
 comment2.params=
 comment2.target=void\ pintarVista()
+comment2.text=\n\ Metodo\ que\ muestra\ por\ consola\ las\ opciones\ de\ cadenas\ de\ montaje\ cuyo\ historico\ se\ puede\ consultar.\n
 comment3.params=
 comment3.target=Vista\ manejarEntrada()
+comment3.text=\n\ Metodo\ que\ gestiona\ la\ entrada\ del\ usuario\ y\ muestra\ el\ historico\ de\ la\ cadena\ de\ montaje\ seleccionada.\n
 comment4.params=cadena
 comment4.target=void\ mostrarRegistros(montaje.CadenaMontaje)
+comment4.text=\n\ Metodo\ privado\ que\ muestra\ los\ registros\ del\ historico\ de\ una\ cadena\ de\ montaje\ formateados\ con\ fecha\ y\ hora.\n
 numComments=5

@@ -1,9 +1,10 @@
 #BlueJ class context
 comment0.target=FactoryMain
-comment0.text=\n\ Write\ a\ description\ of\ class\ FactoryMain\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ actua\ como\ factoria\ principal\ del\ sistema,\ inicializando\ las\ dependencias\ y\ ejecutando\ la\ aplicacion.\n
 comment1.params=
 comment1.target=FactoryMain()
-comment1.text=\n\ Constructor\ de\ la\ factoria\ principal,\ inicializa\ el\ programa\ para\ que\ los\ datos\ se\ gestionen\ en\ memoria.\n
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ los\ gestores\ de\ trabajadores,\ almacen\ y\ dashboard\ en\ memoria.\n
 comment2.params=
 comment2.target=void\ ejecutarAplicacion()
+comment2.text=\n\ Metodo\ que\ inyecta\ los\ datos\ iniciales\ y\ ejecuta\ el\ bucle\ principal\ de\ la\ aplicacion\ de\ consola.\n
 numComments=3

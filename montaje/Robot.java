@@ -7,22 +7,25 @@ import vehiculos.Tapiceria;
 import vehiculos.Rueda;
 
 /**
- * Write a description of class Robots here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa un robot de la cadena de montaje encargado de ensamblar un componente especifico.
  */
 public class Robot
 {
     private Operario operarioAsignado;
     private TipoRobot tipoRobot;
     
+    /**
+     * Constructor de la clase que inicializa el robot con su tipo y sin operario asignado.
+     */
     public Robot (TipoRobot tipoRobot)
     {
         this.operarioAsignado = null;
         this.tipoRobot = tipoRobot;
     }
     
+    /**
+     * Metodo que ensambla el componente correspondiente en el vehiculo, simulando el tiempo de dedicacion del operario.
+     */
     public void ensamblarComponente(Vehiculo vehiculo)
     {
         try {
@@ -37,11 +40,17 @@ public class Robot
         }
     }
     
+    /**
+     * Metodo que asigna un operario al robot.
+     */
     public void setOperario(Operario operarioAsignado) 
     {
         this.operarioAsignado = operarioAsignado;
     }
     
+    /**
+     * Metodo que extrae y retorna el operario asignado al robot, dejandolo libre.
+     */
     public Operario extraerOperario()
     {
         Operario operarioParaExtraer = this.operarioAsignado;
@@ -51,6 +60,10 @@ public class Robot
         return operarioParaExtraer;
     }
     
+    /**
+     * Metodo que genera una representacion en texto del robot y su operario asignado.
+     */
+    @Override
     public String toString() 
     {
         String infoOperario = (this.operarioAsignado != null) 

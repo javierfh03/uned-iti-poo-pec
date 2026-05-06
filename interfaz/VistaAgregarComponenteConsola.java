@@ -1,5 +1,5 @@
 package interfaz;
-
+ 
 import java.util.Scanner;
 import gestion.GestionTrabajadoresMemoria;
 import gestion.AlmacenMemoria;
@@ -7,15 +7,15 @@ import gestion.GestionTrabajadores;
 import gestion.Almacen;
 import gestion.DashBoard;
 import java.time.LocalDate;
-
+ 
 /**
- * Write a description of class VistaAgregarComponenteConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa la vista de consola para seleccionar el tipo de componente a agregar al almacen.
  */
 public class VistaAgregarComponenteConsola extends Vista
 {
+    /**
+     * Constructor de la clase que inicializa la vista de agregar componente con los gestores del sistema.
+     */
     public VistaAgregarComponenteConsola(
         GestionTrabajadores gestionTrabjadores, 
         Almacen almacen,
@@ -25,6 +25,10 @@ public class VistaAgregarComponenteConsola extends Vista
         super(gestionTrabjadores, almacen, dashBoard);
     }
     
+    /**
+     * Metodo que muestra por consola las opciones de tipos de componente disponibles para agregar.
+     */
+    @Override
     public void pintarVista()
     {
         System.out.print("\u000C");
@@ -39,6 +43,10 @@ public class VistaAgregarComponenteConsola extends Vista
         System.out.println("Selecciona tipo de componente [0-3]: ");
     }
     
+    /**
+     * Metodo que gestiona la entrada del usuario y retorna la vista correspondiente al tipo de componente seleccionado.
+     */
+    @Override
     public Vista manejarEntrada()
     {
         Scanner escaner = new Scanner(System.in);
@@ -71,6 +79,6 @@ public class VistaAgregarComponenteConsola extends Vista
             this.almacen,
             this.dashBoard
         );
-
+ 
     }
 }

@@ -1,5 +1,5 @@
 package interfaz;
-
+ 
 import gestion.GestionTrabajadoresMemoria;
 import gestion.AlmacenMemoria;
 import gestion.GestionTrabajadores;
@@ -16,12 +16,9 @@ import trabajadores.OperarioEstandar;
 import trabajadores.OperarioEstandar;
 import java.util.Scanner;
 import javax.naming.ServiceUnavailableException;
-
+ 
 /**
- * Write a description of class VistaSimuladorConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase abstracta que define la logica base del simulador de montaje de vehiculos en consola.
  */
 public abstract class VistaSimuladorConsola extends Vista
 {
@@ -31,6 +28,9 @@ public abstract class VistaSimuladorConsola extends Vista
     protected static int EJECUTAR_MONTAJE_DEPORTIVOS = 1;
     protected static int EJECUTAR_MONTAJE_FURGONETAS = 2;
     
+    /**
+     * Constructor de la clase que inicializa la vista del simulador con los gestores del sistema y el scheduler proporcionado.
+     */
     public VistaSimuladorConsola(
         GestionTrabajadores gestionTrabjadores, 
         Almacen almacen, 
@@ -42,40 +42,62 @@ public abstract class VistaSimuladorConsola extends Vista
         this.scheduler = scheduler;
     }
     
+    /**
+     * Metodo que ejecuta la simulacion completa de montaje asignando operarios, ejecutando pasos y extrayendo vehiculos.
+     */
+    @Override
     public void pintarVista()
     {
-        System.out.println("Se empieza la simulacion compleja");
-        try 
+        if (this.dashBoard.getCadenaMontajeTutismos().getVehiculo() == null
+            || this.dashBoard.getCadenaMontajeDeportivos().getVehiculo() == null
+            || this.dashBoard.getCadenaMontajeFurgonetas().getVehiculo() == null)
         {
-            this.asignarOperadoresEnCintasDeMontaje();
-            
-            while (true) 
+            System.err.println("No se puede iniciar la simulacion. Asegurese de que las tres cadenas de montaje tienen un vehiculo asignado:");
+            System.err.println(String.format(
+                "Estado actual -> Turismos: %s | Deportivos: %s | Furgonetas: %s",
+                this.dashBoard.getCadenaMontajeTutismos().getVehiculo() != null ? "OK" : "SIN VEHICULO",
+                this.dashBoard.getCadenaMontajeDeportivos().getVehiculo() != null ? "OK" : "SIN VEHICULO",
+                this.dashBoard.getCadenaMontajeFurgonetas().getVehiculo() != null ? "OK" : "SIN VEHICULO"
+            ));
+        } 
+        else 
+        {
+            System.out.println("Se empieza la simulacion compleja");
+            try 
             {
-                this.ejecutarMontajes(this.EJECUTAR_MONTAJE_TURISMOS);
-                this.ejecutarMontajes(this.EJECUTAR_MONTAJE_FURGONETAS);
-                this.ejecutarMontajes(this.EJECUTAR_MONTAJE_DEPORTIVOS);
+                this.asignarOperadoresEnCintasDeMontaje();
                 
-                if (this.estanLosMontajesTerminados())
+                while (true) 
                 {
-                    this.extraerVehiculosDeMontajes();
-                    break;
+                    this.ejecutarMontajes(this.EJECUTAR_MONTAJE_TURISMOS);
+                    this.ejecutarMontajes(this.EJECUTAR_MONTAJE_FURGONETAS);
+                    this.ejecutarMontajes(this.EJECUTAR_MONTAJE_DEPORTIVOS);
+                    
+                    if (this.estanLosMontajesTerminados())
+                    {
+                        this.extraerVehiculosDeMontajes();
+                        break;
+                    }
                 }
+            } catch (InterruptedException e) {
+                // Error si se interumpe el hilo de espera.
+                System.err.println("Ejecucion parada por el usuario");
+            } finally {
+                this.extraerOperadoresDeCadenasDeMontaje();
+                System.out.print("Simulacion acabada. ");
             }
-            
-        } catch (IllegalStateException e) {
-            System.err.println(e.getMessage());
-        } catch (InterruptedException e) {
-            System.err.println("Ejecucion parada por el usuario");
-        } finally {
-            this.extraerOperadoresDeCadenasDeMontaje();
         }
     }
     
+    /**
+     * Metodo que espera la confirmacion del usuario y retorna la vista del menu principal.
+     */
+    @Override
     public Vista manejarEntrada()
     {
         Scanner escaner = new Scanner(System.in);
         
-        System.out.println("Simulacion simple acabada, pulse enter para continuar");
+        System.out.println("Pulse enter para continuar");
         escaner.nextLine();
         
         return new VistaMenuPrincipalConsola(
@@ -85,6 +107,9 @@ public abstract class VistaSimuladorConsola extends Vista
         );
     }
     
+    /**
+     * Metodo protegido que ejecuta un paso de montaje en la cadena indicada, gestionando errores con mecanicos y administradores.
+     */
     protected void ejecutarMontajes(int opcion) throws InterruptedException
     {
         GestorPlanta gestor = null;
@@ -95,6 +120,7 @@ public abstract class VistaSimuladorConsola extends Vista
         {
             try 
             {
+                // Ejecutamos normalmente la cadena de montaje (SIMPLE, COMPLEJA, MUY COMPLEJA)
                 switch(opcion)
                 {
                     case 0:
@@ -126,6 +152,7 @@ public abstract class VistaSimuladorConsola extends Vista
             } 
             catch (IllegalStateException e)
             {
+                // Manejamos a un mecanico si se estropea una cadena (COMPLEJA, MUY COMPLEJA)
                 gestor = this.gestionTrabjadores.extraerGestorPlanta();
                 
                 System.err.println(e.getMessage());
@@ -137,12 +164,14 @@ public abstract class VistaSimuladorConsola extends Vista
                 Thread.sleep(mecanico.getTiempoDedicacion());
                 System.out.println("Cadena de montaje reparada");
                 
+                mecanico.setNumeroReparacionesRealizas(mecanico.getNumeroReparacionesRealizas() + 1);
                 gestor.reinsertarTrabajador(this.gestionTrabjadores, mecanico);
                 
                 this.gestionTrabjadores.agregar(gestor);
             }
             catch (ServiceUnavailableException e)
             {
+                // Manejamos al administrador de sistema si ocurre un apagon (MUY COMPLEJA)
                 gestor = this.gestionTrabjadores.extraerGestorPlanta();
                 
                 System.err.println(e.getMessage());
@@ -167,6 +196,9 @@ public abstract class VistaSimuladorConsola extends Vista
         } while (true);
     }
     
+    /**
+     * Metodo protegido que asigna operarios a las tres cadenas de montaje a traves del gestor de planta.
+     */
     protected void asignarOperadoresEnCintasDeMontaje()
     {
         GestorPlanta gestor = this.gestionTrabjadores.extraerGestorPlanta();
@@ -194,6 +226,9 @@ public abstract class VistaSimuladorConsola extends Vista
         this.gestionTrabjadores.agregar(gestor);
     }
     
+    /**
+     * Metodo protegido que extrae los operarios de las tres cadenas de montaje y los reinserta en el sistema.
+     */
     protected void extraerOperadoresDeCadenasDeMontaje()
     {
         GestorPlanta gestor = this.gestionTrabjadores.extraerGestorPlanta();
@@ -216,6 +251,9 @@ public abstract class VistaSimuladorConsola extends Vista
         this.gestionTrabjadores.agregar(gestor);
     }
     
+    /**
+     * Metodo protegido que extrae los vehiculos terminados de las tres cadenas de montaje y los agrega al almacen.
+     */
     protected void extraerVehiculosDeMontajes()
     {
         GestorPlanta gestor = this.gestionTrabjadores.extraerGestorPlanta();
@@ -229,6 +267,9 @@ public abstract class VistaSimuladorConsola extends Vista
         this.gestionTrabjadores.agregar(gestor);
     }
     
+    /**
+     * Metodo protegido que comprueba si los montajes de las tres cadenas han terminado.
+     */
     protected boolean estanLosMontajesTerminados() {
         return this.dashBoard.getCadenaMontajeTutismos().isMontajeTerminado()
             && this.dashBoard.getCadenaMontajeDeportivos().isMontajeTerminado()

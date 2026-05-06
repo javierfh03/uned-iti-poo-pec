@@ -1,16 +1,22 @@
 #BlueJ class context
 comment0.target=VistaFiltrarComponentesConsola
-comment0.text=\n\ Write\ a\ description\ of\ class\ VistaFiltrarComponentesConsola\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ representa\ la\ vista\ de\ consola\ para\ filtrar\ componentes\ del\ almacen\ por\ campo\ y\ valor.\n
 comment1.params=gestionTrabjadores\ almacen\ dashBoard
 comment1.target=VistaFiltrarComponentesConsola(gestion.GestionTrabajadores,\ gestion.Almacen,\ gestion.DashBoard)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ la\ vista\ de\ filtrado\ de\ componentes\ con\ los\ gestores\ del\ sistema.\n
 comment2.params=
 comment2.target=void\ pintarVista()
+comment2.text=\n\ Metodo\ que\ muestra\ por\ consola\ las\ opciones\ de\ tipos\ de\ componente\ disponibles\ para\ filtrar.\n
 comment3.params=
 comment3.target=Vista\ manejarEntrada()
+comment3.text=\n\ Metodo\ que\ gestiona\ la\ entrada\ del\ usuario\ y\ ejecuta\ el\ filtrado\ del\ tipo\ de\ componente\ seleccionado.\n
 comment4.params=escaner
 comment4.target=void\ filtrarMotores(java.util.Scanner)
+comment4.text=\n\ Metodo\ privado\ que\ filtra\ los\ motores\ del\ almacen\ por\ el\ campo\ y\ valor\ indicados\ por\ el\ usuario.\n
 comment5.params=escaner
 comment5.target=void\ filtrarTapicerias(java.util.Scanner)
+comment5.text=\n\ Metodo\ privado\ que\ filtra\ las\ tapicerias\ del\ almacen\ por\ el\ valor\ indicado\ por\ el\ usuario.\n
 comment6.params=escaner
 comment6.target=void\ filtrarRuedas(java.util.Scanner)
+comment6.text=\n\ Metodo\ privado\ que\ filtra\ las\ ruedas\ del\ almacen\ por\ el\ campo\ y\ valor\ indicados\ por\ el\ usuario.\n
 numComments=7

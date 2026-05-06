@@ -1,4 +1,4 @@
 #BlueJ class context
 comment0.target=TipoRobot
-comment0.text=\n\ Write\ a\ description\ of\ class\ TipoRobot\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Enumeracion\ que\ define\ los\ tipos\ de\ robots\ disponibles\ en\ la\ cadena\ de\ montaje.\n
 numComments=1

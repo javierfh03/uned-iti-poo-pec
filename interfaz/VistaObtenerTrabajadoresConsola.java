@@ -1,5 +1,5 @@
 package interfaz;
-
+ 
 import java.util.Scanner;
 import gestion.GestionTrabajadoresMemoria;
 import gestion.AlmacenMemoria;
@@ -7,15 +7,15 @@ import gestion.GestionTrabajadores;
 import gestion.Almacen;
 import gestion.DashBoard;
 import trabajadores.Trabajador;
-
+ 
 /**
- * Write a description of class VistaObtenerTrabajadoresConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa la vista de consola para listar todos los trabajadores almacenados en el sistema.
  */
 public class VistaObtenerTrabajadoresConsola extends Vista
 {
+    /**
+     * Constructor de la clase que inicializa la vista de obtener trabajadores con los gestores del sistema.
+     */
     public VistaObtenerTrabajadoresConsola(
         GestionTrabajadores gestionTrabjadores, 
         Almacen almacen,
@@ -25,6 +25,10 @@ public class VistaObtenerTrabajadoresConsola extends Vista
         super(gestionTrabjadores, almacen, dashBoard);
     }
     
+    /**
+     * Metodo que muestra por consola el listado de todos los trabajadores almacenados.
+     */
+    @Override
     public void pintarVista()
     {
         System.out.print("\u000C");
@@ -39,6 +43,10 @@ public class VistaObtenerTrabajadoresConsola extends Vista
         System.out.println("Pulsa enter para continuar");
     }
     
+    /**
+     * Metodo que espera la confirmacion del usuario y retorna la vista del menu de gestion de trabajadores.
+     */
+    @Override
     public Vista manejarEntrada()
     {
         Scanner escaner = new Scanner(System.in);

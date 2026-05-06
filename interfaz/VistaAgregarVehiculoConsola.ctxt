@@ -1,10 +1,13 @@
 #BlueJ class context
 comment0.target=VistaAgregarVehiculoConsola
-comment0.text=\n\ Write\ a\ description\ of\ class\ VistaAgregarVehiculoConsola\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ representa\ la\ vista\ de\ consola\ para\ agregar\ un\ nuevo\ vehiculo\ al\ almacen\ seleccionando\ sus\ componentes.\n
 comment1.params=gestionTrabjadores\ almacen\ dashBoard
 comment1.target=VistaAgregarVehiculoConsola(gestion.GestionTrabajadores,\ gestion.Almacen,\ gestion.DashBoard)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ la\ vista\ de\ agregar\ vehiculo\ con\ los\ gestores\ del\ sistema.\n
 comment2.params=
 comment2.target=void\ pintarVista()
+comment2.text=\n\ Metodo\ que\ muestra\ por\ consola\ las\ opciones\ de\ tipos\ de\ vehiculo\ disponibles\ para\ agregar.\n
 comment3.params=
 comment3.target=Vista\ manejarEntrada()
+comment3.text=\n\ Metodo\ que\ recoge\ los\ componentes\ y\ datos\ del\ vehiculo\ por\ consola\ y\ lo\ agrega\ al\ almacen.\n
 numComments=4

@@ -9,10 +9,7 @@ import vehiculos.Rueda;
 import vehiculos.EstadoVehiculo;
 
 /**
- * Write a description of class CadenaMontajeBase here.
- *
- * @author ffraga15
- * @version (a version number or a date)
+ * Clase que gestiona el proceso de ensamblaje de un vehiculo mediante el uso de robots y operarios.
  */
 public class CadenaMontaje<T extends Vehiculo>
 {
@@ -24,6 +21,9 @@ public class CadenaMontaje<T extends Vehiculo>
     private T vehiculoEnConstruccion;
     private boolean montajeTerminado;
     
+    /**
+     * Constructor de la clase que inicializa la cadena de montaje con sus cuatro robots y el historico de vehiculos.
+     */
     public CadenaMontaje(HistoricoVehiculos historicoVehiculos)
     {
         this.robotChasis = new Robot(TipoRobot.CHASIS);
@@ -34,7 +34,10 @@ public class CadenaMontaje<T extends Vehiculo>
         this.historicoVehiculos = historicoVehiculos;
     }
     
-    public void asignarOperadoresConRobots(Operario[] operarios)
+    /**
+     * Metodo que asigna un array de operarios a los robots de la cadena de montaje.
+     */
+    public void asignarOperadoresConRobots(Operario[] operarios) throws IllegalStateException
     {
         if (operarios.length == 4) 
         {
@@ -54,14 +57,17 @@ public class CadenaMontaje<T extends Vehiculo>
         }
     }
     
-    public void ejecutarPaso() 
+    /**
+     * Metodo que ejecuta el siguiente paso de ensamblaje segun el estado actual del vehiculo.
+     */
+    public void ejecutarPaso() throws IllegalStateException
     {
-        if (vehiculoEnConstruccion == null)
+        if (this.vehiculoEnConstruccion == null)
         {
             throw new IllegalStateException("No hay vehculo asociado en la cadena");
         }
         
-        switch (vehiculoEnConstruccion.getEstadoVehiculo()) 
+        switch (this.vehiculoEnConstruccion.getEstadoVehiculo()) 
         {
             case EstadoVehiculo.CHASIS:
                 this.robotChasis.ensamblarComponente(this.vehiculoEnConstruccion);
@@ -82,6 +88,9 @@ public class CadenaMontaje<T extends Vehiculo>
         }
     }
     
+    /**
+     * Metodo que extrae y retorna los operarios asignados a cada robot de la cadena.
+     */
     public Operario[] extraerOperarios()
     {
         Operario[] operariosCadena = new Operario[] 
@@ -95,37 +104,64 @@ public class CadenaMontaje<T extends Vehiculo>
         return operariosCadena;
     }
     
+    /**
+     * Metodo que reinicia la cadena de montaje dejandola lista para un nuevo vehiculo.
+     */
     public void reiniciarCadena() 
     {
         this.montajeTerminado = false;
         this.vehiculoEnConstruccion = null;
     }
 
+    /**
+     * Metodo que establece el vehiculo que sera ensamblado en la cadena de montaje.
+     */
     public void setVehiculoEnConstruccion(T vehiculo) 
     {
         this.vehiculoEnConstruccion = vehiculo;
     }
     
+    /**
+     * Metodo que retorna el vehiculo actualmente en construccion.
+     */
     public Vehiculo getVehiculo() 
     {
         return this.vehiculoEnConstruccion;
     }
     
+    /**
+     * Metodo que retorna si el montaje del vehiculo ha terminado.
+     */
     public boolean isMontajeTerminado()
     {
         return this.montajeTerminado;
     }
     
+    /**
+     * Metodo que retorna el estado de ensamblaje actual del vehiculo en construccion.
+     */
     public EstadoVehiculo getEstadoDelVehiculo() 
     {
+        if (this.vehiculoEnConstruccion == null)
+        {
+            throw new IllegalStateException("No hay vehculo asociado en la cadena");
+        }
+        
         return vehiculoEnConstruccion.getEstadoVehiculo();
     }
     
+    /**
+     * Metodo que retorna el historico de vehiculos asociado a la cadena.
+     */
     public HistoricoVehiculos getHistoricoVehiculos()
     {
         return this.historicoVehiculos;
     }
     
+    /**
+     * Metodo que genera una representacion en texto de la cadena de montaje y sus componentes.
+     */
+    @Override
     public String toString() 
     {
         String infoVehiculo = (this.vehiculoEnConstruccion != null) 

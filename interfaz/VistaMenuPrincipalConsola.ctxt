@@ -1,10 +1,13 @@
 #BlueJ class context
 comment0.target=VistaMenuPrincipalConsola
-comment0.text=\n\ Write\ a\ description\ of\ class\ MenuPrincipalConsola\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ representa\ la\ vista\ del\ menu\ principal\ del\ sistema\ en\ consola.\n
 comment1.params=gestionTrabjadores\ almacen\ dashBoard
 comment1.target=VistaMenuPrincipalConsola(gestion.GestionTrabajadores,\ gestion.Almacen,\ gestion.DashBoard)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ la\ vista\ del\ menu\ principal\ con\ los\ gestores\ del\ sistema.\n
 comment2.params=
 comment2.target=void\ pintarVista()
+comment2.text=\n\ Metodo\ que\ muestra\ por\ consola\ las\ opciones\ del\ menu\ principal\ del\ sistema.\n
 comment3.params=
 comment3.target=Vista\ manejarEntrada()
+comment3.text=\n\ Metodo\ que\ gestiona\ la\ entrada\ del\ usuario\ y\ retorna\ la\ vista\ correspondiente\ a\ la\ opcion\ seleccionada.\n
 numComments=4

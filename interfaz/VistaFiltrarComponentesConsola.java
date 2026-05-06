@@ -1,5 +1,5 @@
 package interfaz;
-
+ 
 import java.util.Scanner;
 import vehiculos.Motor;
 import vehiculos.Tapiceria;
@@ -8,15 +8,15 @@ import gestion.GestionTrabajadores;
 import gestion.Almacen;
 import gestion.DashBoard;
 import interfaz.Vista;
-
+ 
 /**
- * Write a description of class VistaFiltrarComponentesConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa la vista de consola para filtrar componentes del almacen por campo y valor.
  */
 public class VistaFiltrarComponentesConsola extends Vista
 {
+    /**
+     * Constructor de la clase que inicializa la vista de filtrado de componentes con los gestores del sistema.
+     */
     public VistaFiltrarComponentesConsola(
         GestionTrabajadores gestionTrabjadores, 
         Almacen almacen,
@@ -26,6 +26,10 @@ public class VistaFiltrarComponentesConsola extends Vista
         super(gestionTrabjadores, almacen, dashBoard);
     }
     
+    /**
+     * Metodo que muestra por consola las opciones de tipos de componente disponibles para filtrar.
+     */
+    @Override
     public void pintarVista()
     {
         System.out.print("\u000C");
@@ -39,13 +43,17 @@ public class VistaFiltrarComponentesConsola extends Vista
         System.out.println("+------------------------------------------+\n\n\n");
         System.out.print("Selecciona una opcion [0-3]: ");
     }
-
+ 
+    /**
+     * Metodo que gestiona la entrada del usuario y ejecuta el filtrado del tipo de componente seleccionado.
+     */
+    @Override
     public Vista manejarEntrada()
     {
         Scanner escaner = new Scanner(System.in);
         int tipo = escaner.nextInt();
         escaner.nextLine();
-
+ 
         if (tipo == 0) 
         {
             return new VistaGestionAlmacenConsola(
@@ -56,7 +64,7 @@ public class VistaFiltrarComponentesConsola extends Vista
         }
         
         System.out.print("\u000C");
-
+ 
         switch (tipo) 
         {
             case 1: 
@@ -69,12 +77,15 @@ public class VistaFiltrarComponentesConsola extends Vista
                 filtrarRuedas(escaner); 
                 break;
         }
-
+ 
         System.out.println("\nPulsa enter para continuar");
         escaner.nextLine();
         return this;
     }
-
+ 
+    /**
+     * Metodo privado que filtra los motores del almacen por el campo y valor indicados por el usuario.
+     */
     private void filtrarMotores(Scanner escaner) {
         System.out.println("\nCampos: \n1. Cilindrada\n2. Potencia\n3. Cilindros");
         System.out.print("Elige campo: ");
@@ -83,7 +94,7 @@ public class VistaFiltrarComponentesConsola extends Vista
         
         System.out.print("Valor a buscar (exacto): ");
         String valor = escaner.nextLine().toLowerCase();
-
+ 
         for (Motor motor : this.almacen.obtenerMotores()) {
             boolean coincidencia = false;
             
@@ -104,28 +115,34 @@ public class VistaFiltrarComponentesConsola extends Vista
             }
         }
     }
-
+ 
+    /**
+     * Metodo privado que filtra las tapicerias del almacen por el valor indicado por el usuario.
+     */
     private void filtrarTapicerias(Scanner escaner) {
         System.out.print("\nValor a buscar: ");
         String valor = escaner.nextLine().toLowerCase();
         int contador = 0;
-
+ 
         for (Tapiceria t : this.almacen.obtenerTapicerias()) {
             if (t.name().contains(valor)) {
                 contador++;
             }
         }
-
+ 
         System.out.printf("Se han encontrado %d tapicerias que coinciden.\n", contador);
     }
-
+ 
+    /**
+     * Metodo privado que filtra las ruedas del almacen por el campo y valor indicados por el usuario.
+     */
     private void filtrarRuedas(Scanner escaner) {
         System.out.println("Campos:\n1. Ancho\n2. Diametro\n3. Carga\n4. Velocidad");
         System.out.print("Elige campo: ");
         int campo = escaner.nextInt(); escaner.nextLine();
         System.out.print("\nValor a buscar: ");
         String valor = escaner.nextLine().toLowerCase();
-
+ 
         for (Rueda rueda : this.almacen.obtenerRuedas()) {
             boolean coincidencia = false;
             switch(campo) {
@@ -150,3 +167,4 @@ public class VistaFiltrarComponentesConsola extends Vista
         }
     }
 }
+ 

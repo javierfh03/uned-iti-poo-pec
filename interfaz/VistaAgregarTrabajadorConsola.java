@@ -1,5 +1,5 @@
 package interfaz;
-
+ 
 import java.util.Scanner;
 import gestion.GestionTrabajadoresMemoria;
 import gestion.AlmacenMemoria;
@@ -12,15 +12,15 @@ import trabajadores.MecanicoEstandar;
 import trabajadores.GestorPlanta;
 import trabajadores.AdministradorSistema;
 import java.time.LocalDate;
-
+ 
 /**
- * Write a description of class VistaAgregarTrabajadorConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa la vista de consola para agregar un nuevo trabajador al sistema.
  */
 public class VistaAgregarTrabajadorConsola extends Vista
 {
+    /**
+     * Constructor de la clase que inicializa la vista de agregar trabajador con los gestores del sistema.
+     */
     public VistaAgregarTrabajadorConsola(
         GestionTrabajadores gestionTrabjadores, 
         Almacen almacen,
@@ -30,6 +30,10 @@ public class VistaAgregarTrabajadorConsola extends Vista
         super(gestionTrabjadores, almacen, dashBoard);
     }
     
+    /**
+     * Metodo que muestra por consola las opciones de tipos de trabajador disponibles para agregar.
+     */
+    @Override
     public void pintarVista()
     {
         System.out.print("\u000C");
@@ -44,6 +48,10 @@ public class VistaAgregarTrabajadorConsola extends Vista
         System.out.println("Selecciona tipo de trabajador [0-4]: ");
     }
     
+    /**
+     * Metodo que recoge los datos del trabajador por consola y lo agrega al sistema de gestion.
+     */
+    @Override
     public Vista manejarEntrada()
     {
         Scanner escaner = new Scanner(System.in);
@@ -106,7 +114,7 @@ public class VistaAgregarTrabajadorConsola extends Vista
                             LocalDate.now()
                         )
                     );
-
+ 
                 case 3:
                     this.gestionTrabjadores.agregar(
                         new GestorPlanta(
@@ -119,7 +127,7 @@ public class VistaAgregarTrabajadorConsola extends Vista
                             LocalDate.now()
                         )
                     );
-
+ 
                 case 4:
                     this.gestionTrabjadores.agregar(
                         new AdministradorSistema(
@@ -132,7 +140,7 @@ public class VistaAgregarTrabajadorConsola extends Vista
                             LocalDate.now()
                         )
                     );
-
+ 
             }
             
             System.out.print("Nuevo trabajador agregado, pulse intro para continuar");

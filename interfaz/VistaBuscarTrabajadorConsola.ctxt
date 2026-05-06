@@ -1,10 +1,13 @@
 #BlueJ class context
 comment0.target=VistaBuscarTrabajadorConsola
-comment0.text=\n\ Write\ a\ description\ of\ class\ VistaBuscarTrabajadorConsola\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ representa\ la\ vista\ de\ consola\ para\ buscar\ un\ trabajador\ por\ su\ DNI.\n
 comment1.params=gestionTrabjadores\ almacen\ dashBoard
 comment1.target=VistaBuscarTrabajadorConsola(gestion.GestionTrabajadores,\ gestion.Almacen,\ gestion.DashBoard)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ la\ vista\ de\ busqueda\ de\ trabajador\ con\ los\ gestores\ del\ sistema.\n
 comment2.params=
 comment2.target=void\ pintarVista()
+comment2.text=\n\ Metodo\ que\ muestra\ por\ consola\ la\ cabecera\ de\ la\ vista\ de\ busqueda\ de\ trabajador.\n
 comment3.params=
 comment3.target=Vista\ manejarEntrada()
+comment3.text=\n\ Metodo\ que\ solicita\ el\ DNI\ al\ usuario,\ busca\ el\ trabajador\ y\ muestra\ el\ resultado\ o\ un\ mensaje\ de\ error.\n
 numComments=4

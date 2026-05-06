@@ -1,5 +1,5 @@
 package interfaz;
-
+ 
 import java.util.Scanner;
 import java.util.NoSuchElementException;
 import gestion.GestionTrabajadoresMemoria;
@@ -8,15 +8,15 @@ import gestion.GestionTrabajadores;
 import gestion.Almacen;
 import gestion.DashBoard;
 import trabajadores.Trabajador;
-
+ 
 /**
- * Write a description of class VistaBuscarTrabajadorConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa la vista de consola para buscar un trabajador por su DNI.
  */
 public class VistaBuscarTrabajadorConsola extends Vista
 {
+    /**
+     * Constructor de la clase que inicializa la vista de busqueda de trabajador con los gestores del sistema.
+     */
     public VistaBuscarTrabajadorConsola(
         GestionTrabajadores gestionTrabjadores,
         Almacen almacen,
@@ -26,6 +26,10 @@ public class VistaBuscarTrabajadorConsola extends Vista
         super(gestionTrabjadores, almacen, dashBoard);
     }
     
+    /**
+     * Metodo que muestra por consola la cabecera de la vista de busqueda de trabajador.
+     */
+    @Override
     public void pintarVista()
     {
         System.out.print("\u000C");
@@ -33,6 +37,10 @@ public class VistaBuscarTrabajadorConsola extends Vista
         System.out.println("-----------------\n");
     }
     
+    /**
+     * Metodo que solicita el DNI al usuario, busca el trabajador y muestra el resultado o un mensaje de error.
+     */
+    @Override
     public Vista manejarEntrada()
     {
         Scanner escaner = new Scanner(System.in);
@@ -48,6 +56,7 @@ public class VistaBuscarTrabajadorConsola extends Vista
         }
         catch (NoSuchElementException ex)
         {
+            //  Captura NoSuchElementException si no se encuentra el trabajador con el DNI proporcionado.
             System.err.println(ex.getMessage());
         }
         

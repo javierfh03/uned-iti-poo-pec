@@ -1,10 +1,13 @@
 #BlueJ class context
 comment0.target=VistaObtenerComponentesConsola
-comment0.text=\n\ Write\ a\ description\ of\ class\ VistaObtenerComponentesConsola\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ representa\ la\ vista\ de\ consola\ para\ listar\ los\ componentes\ almacenados\ en\ el\ almacen.\n
 comment1.params=gestionTrabjadores\ almacen\ dashBoard
 comment1.target=VistaObtenerComponentesConsola(gestion.GestionTrabajadores,\ gestion.Almacen,\ gestion.DashBoard)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ la\ vista\ de\ obtener\ componentes\ con\ los\ gestores\ del\ sistema.\n
 comment2.params=
 comment2.target=void\ pintarVista()
+comment2.text=\n\ Metodo\ que\ muestra\ por\ consola\ las\ opciones\ de\ tipos\ de\ componente\ disponibles\ para\ listar.\n
 comment3.params=
 comment3.target=Vista\ manejarEntrada()
+comment3.text=\n\ Metodo\ que\ gestiona\ la\ entrada\ del\ usuario\ y\ muestra\ el\ listado\ de\ componentes\ segun\ la\ opcion\ seleccionada.\n
 numComments=4

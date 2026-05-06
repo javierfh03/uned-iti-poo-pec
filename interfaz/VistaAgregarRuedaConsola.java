@@ -1,5 +1,5 @@
 package interfaz;
-
+ 
 import java.util.Scanner;
 import gestion.GestionTrabajadoresMemoria;
 import gestion.AlmacenMemoria;
@@ -10,15 +10,15 @@ import vehiculos.RuedaDeportiva;
 import vehiculos.RuedaTodoterreno;
 import gestion.DashBoard;
 import java.time.LocalDate;
-
+ 
 /**
- * Write a description of class VistaAgregarRuedaConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa la vista de consola para agregar una nueva rueda al almacen.
  */
 public class VistaAgregarRuedaConsola extends Vista
 {
+    /**
+     * Constructor de la clase que inicializa la vista de agregar rueda con los gestores del sistema.
+     */
     public VistaAgregarRuedaConsola(
         GestionTrabajadores gestionTrabjadores, 
         Almacen almacen,
@@ -28,6 +28,10 @@ public class VistaAgregarRuedaConsola extends Vista
         super(gestionTrabjadores, almacen, dashBoard);
     }
     
+    /**
+     * Metodo que muestra por consola las opciones de tipos de rueda disponibles para agregar.
+     */
+    @Override
     public void pintarVista()
     {
         System.out.print("\u000C");
@@ -41,11 +45,15 @@ public class VistaAgregarRuedaConsola extends Vista
         System.out.println("Selecciona tipo de rueda [1-3]: ");
     }
     
+    /**
+     * Metodo que recoge los datos de la rueda por consola y la agrega al almacen.
+     */
+    @Override
     public Vista manejarEntrada() {
         Scanner escaner = new Scanner(System.in);
         int opcion = escaner.nextInt();
         escaner.nextLine();
-
+ 
         if (opcion >= 1 && opcion <= 3) {
             System.out.print("- Ancho de la rueda (mm): ");
             int ancho = escaner.nextInt();
@@ -64,7 +72,7 @@ public class VistaAgregarRuedaConsola extends Vista
             System.out.print("\n");
             
             escaner.nextLine();
-
+ 
             switch (opcion) {
                 case 1:
                     this.almacen.agregarRueda(
@@ -82,11 +90,11 @@ public class VistaAgregarRuedaConsola extends Vista
                     );
                     break;
             }
-
+ 
             System.out.print("Nueva rueda agregada al almacen, pulse intro para continuar");
             escaner.nextLine();
         }
-
+ 
         return new VistaAgregarComponenteConsola(
             this.gestionTrabjadores,
             this.almacen,

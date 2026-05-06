@@ -1,20 +1,20 @@
 package interfaz;
-
+ 
 import java.util.Scanner;
 import gestion.GestionTrabajadoresMemoria;
 import gestion.AlmacenMemoria;
 import gestion.GestionTrabajadores;
 import gestion.Almacen;
 import gestion.DashBoard;
-
+ 
 /**
- * Write a description of class MenuPrincipalConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa la vista del menu principal del sistema en consola.
  */
 public class VistaMenuPrincipalConsola extends Vista
 {
+    /**
+     * Constructor de la clase que inicializa la vista del menu principal con los gestores del sistema.
+     */
     public VistaMenuPrincipalConsola(
         GestionTrabajadores gestionTrabjadores, 
         Almacen almacen,
@@ -24,6 +24,10 @@ public class VistaMenuPrincipalConsola extends Vista
         super(gestionTrabjadores, almacen, dashBoard);
     }
     
+    /**
+     * Metodo que muestra por consola las opciones del menu principal del sistema.
+     */
+    @Override
     public void pintarVista()
     {
         System.out.print("\u000C");
@@ -39,6 +43,10 @@ public class VistaMenuPrincipalConsola extends Vista
         System.out.println("Selecciona una opcion [0-4]: ");
     }
     
+    /**
+     * Metodo que gestiona la entrada del usuario y retorna la vista correspondiente a la opcion seleccionada.
+     */
+    @Override
     public Vista manejarEntrada()
     {
         Scanner escaner = new Scanner(System.in);

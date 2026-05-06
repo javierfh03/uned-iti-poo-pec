@@ -1,5 +1,5 @@
 package interfaz;
-
+ 
 import java.util.Scanner;
 import gestion.GestionTrabajadoresMemoria;
 import gestion.AlmacenMemoria;
@@ -10,16 +10,15 @@ import vehiculos.Tapiceria;
 import vehiculos.Rueda;
 import vehiculos.Motor;
 import java.time.LocalDate;
-
-
+ 
 /**
- * Write a description of class VistaObtenerComponentesConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa la vista de consola para listar los componentes almacenados en el almacen.
  */
 public class VistaObtenerComponentesConsola extends Vista
 {
+    /**
+     * Constructor de la clase que inicializa la vista de obtener componentes con los gestores del sistema.
+     */
     public VistaObtenerComponentesConsola(
         GestionTrabajadores gestionTrabjadores, 
         Almacen almacen,
@@ -29,6 +28,10 @@ public class VistaObtenerComponentesConsola extends Vista
         super(gestionTrabjadores, almacen, dashBoard);
     }
     
+    /**
+     * Metodo que muestra por consola las opciones de tipos de componente disponibles para listar.
+     */
+    @Override
     public void pintarVista()
     {
         System.out.print("\u000C");
@@ -43,6 +46,10 @@ public class VistaObtenerComponentesConsola extends Vista
         System.out.println("Selecciona una opcion [0-3]: ");
     }
     
+    /**
+     * Metodo que gestiona la entrada del usuario y muestra el listado de componentes segun la opcion seleccionada.
+     */
+    @Override
     public Vista manejarEntrada()
     {
         Scanner escaner = new Scanner(System.in);
@@ -55,7 +62,7 @@ public class VistaObtenerComponentesConsola extends Vista
         escaner.nextLine(); 
         
         System.out.print("\u000C");
-
+ 
         switch (opcion) 
         {
             case 1:
@@ -87,7 +94,7 @@ public class VistaObtenerComponentesConsola extends Vista
                 System.out.println(String.format(formato, cantidadTapiceriaAlcantara, "Alcantara"));
                 System.out.println(String.format(formato, cantidadTapiceriaCuero, "Cuero"));
                 System.out.println(String.format(formato, cantidadTapiceriaTela, "Tela"));
-
+ 
                 System.out.println("\nPulsa enter para continuar");
                 escaner.nextLine();
                 break;

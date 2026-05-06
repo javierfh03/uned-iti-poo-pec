@@ -1,10 +1,13 @@
 #BlueJ class context
 comment0.target=Vista
-comment0.text=\n\ Write\ a\ description\ of\ interface\ MenuPrincipal\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ abstracta\ que\ define\ la\ estructura\ base\ de\ una\ vista\ de\ consola\ del\ sistema.\n
 comment1.params=gestionTrabjadores\ almacen\ dashBoard
 comment1.target=Vista(gestion.GestionTrabajadores,\ gestion.Almacen,\ gestion.DashBoard)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ la\ vista\ con\ los\ gestores\ de\ trabajadores,\ almacen\ y\ dashboard.\n
 comment2.params=
 comment2.target=void\ pintarVista()
+comment2.text=\n\ Metodo\ abstracto\ que\ muestra\ por\ consola\ los\ elementos\ visuales\ de\ la\ vista.\n
 comment3.params=
 comment3.target=Vista\ manejarEntrada()
+comment3.text=\n\ Metodo\ abstracto\ que\ gestiona\ la\ entrada\ del\ usuario\ y\ retorna\ la\ siguiente\ vista\ a\ mostrar.\n
 numComments=4

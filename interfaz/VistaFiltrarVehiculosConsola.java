@@ -1,5 +1,5 @@
 package interfaz;
-
+ 
 import java.util.Scanner;
 import vehiculos.Vehiculo;
 import vehiculos.Turismo;
@@ -10,15 +10,15 @@ import gestion.GestionTrabajadores;
 import gestion.Almacen;
 import gestion.DashBoard;
 import interfaz.Vista;
-
+ 
 /**
- * Write a description of class VistaFiltrarVehiculosConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa la vista de consola para filtrar vehiculos completados por tipo y campo.
  */
 public class VistaFiltrarVehiculosConsola extends Vista
 {
+    /**
+     * Constructor de la clase que inicializa la vista de filtrado de vehiculos con los gestores del sistema.
+     */
     public VistaFiltrarVehiculosConsola(
         GestionTrabajadores gestionTrabjadores, 
         Almacen almacen,
@@ -28,6 +28,10 @@ public class VistaFiltrarVehiculosConsola extends Vista
         super(gestionTrabjadores, almacen, dashBoard);
     }
     
+    /**
+     * Metodo que muestra por consola las opciones de tipos de vehiculo disponibles para filtrar.
+     */
+    @Override
     public void pintarVista()
     {
         System.out.print("\u000C");
@@ -41,13 +45,17 @@ public class VistaFiltrarVehiculosConsola extends Vista
         System.out.println("+------------------------------------------+\n\n\n");
         System.out.print("Selecciona una opcion [0-3]: ");
     }
-
+ 
+    /**
+     * Metodo que gestiona la entrada del usuario y ejecuta el filtrado del tipo de vehiculo seleccionado.
+     */
+    @Override
     public Vista manejarEntrada()
     {
         Scanner escaner = new Scanner(System.in);
         int tipo = escaner.nextInt();
         escaner.nextLine();
-
+ 
         if (tipo == 0) 
         {
             return new VistaGestionAlmacenConsola(
@@ -58,14 +66,17 @@ public class VistaFiltrarVehiculosConsola extends Vista
         }
         
         System.out.print("\u000C");
-
+ 
         filtrarVehiculosPorTipo(escaner, tipo);
-
+ 
         System.out.println("\nPulsa enter para continuar");
         escaner.nextLine();
         return this;
     }
-
+ 
+    /**
+     * Metodo privado que filtra los vehiculos completados del almacen por tipo y por el campo y valor indicados.
+     */
     private void filtrarVehiculosPorTipo(Scanner escaner, int tipoSeleccionado) {
         System.out.println("\nCampos: \n1. Color\n2. Plazas\n3. Peso\n4. Peso Maximo");
         System.out.print("Elige campo: ");
@@ -74,7 +85,7 @@ public class VistaFiltrarVehiculosConsola extends Vista
         
         System.out.print("Valor a buscar (exacto): ");
         String valor = escaner.nextLine().toLowerCase();
-
+ 
         for (Vehiculo vehiculo : this.almacen.obtenerVehiculos()) {
             boolean coincidencia = false;
             boolean esTipoCorrecto = false;
@@ -83,7 +94,7 @@ public class VistaFiltrarVehiculosConsola extends Vista
             {
                 continue;
             }
-
+ 
             if (tipoSeleccionado == 1 && vehiculo instanceof Turismo)
             {
                  esTipoCorrecto = true;
@@ -96,7 +107,7 @@ public class VistaFiltrarVehiculosConsola extends Vista
             {
                 esTipoCorrecto = true;
             }
-
+ 
             if (esTipoCorrecto) {
                 switch(campo) {
                     case 1: 

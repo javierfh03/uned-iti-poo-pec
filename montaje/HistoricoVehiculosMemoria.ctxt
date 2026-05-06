@@ -1,10 +1,13 @@
 #BlueJ class context
 comment0.target=HistoricoVehiculosMemoria
-comment0.text=\n\ Write\ a\ description\ of\ class\ HistoricoVehiculosMemoria\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ implementa\ el\ historico\ de\ vehiculos\ almacenando\ los\ registros\ en\ memoria.\n
 comment1.params=
 comment1.target=HistoricoVehiculosMemoria()
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ el\ mapa\ de\ almacenamiento\ en\ memoria.\n
 comment2.params=vehiculo
 comment2.target=void\ guardarVehiculo(vehiculos.Vehiculo)
+comment2.text=\n\ Metodo\ que\ almacena\ un\ vehiculo\ en\ el\ mapa\ de\ memoria\ con\ la\ fecha\ y\ hora\ actual\ como\ clave.\n
 comment3.params=
 comment3.target=java.util.Map\ obtenerTodos()
+comment3.text=\n\ Metodo\ que\ retorna\ una\ copia\ del\ mapa\ con\ todos\ los\ vehiculos\ almacenados\ en\ memoria.\n
 numComments=4

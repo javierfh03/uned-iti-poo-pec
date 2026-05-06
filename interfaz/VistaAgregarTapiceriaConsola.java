@@ -1,19 +1,19 @@
 package interfaz;
-
+ 
 import java.util.Scanner;
 import vehiculos.Tapiceria;
 import gestion.Almacen;
 import gestion.GestionTrabajadores;
 import gestion.DashBoard;
-
+ 
 /**
- * Write a description of class VistaAgregarTapiceriaConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa la vista de consola para agregar una nueva tapiceria al almacen.
  */
 public class VistaAgregarTapiceriaConsola extends Vista
 {
+    /**
+     * Constructor de la clase que inicializa la vista de agregar tapiceria con los gestores del sistema.
+     */
     public VistaAgregarTapiceriaConsola(
         GestionTrabajadores gestionTrabjadores, 
         Almacen almacen,
@@ -23,6 +23,10 @@ public class VistaAgregarTapiceriaConsola extends Vista
         super(gestionTrabjadores, almacen, dashBoard);
     }
     
+    /**
+     * Metodo que muestra por consola las opciones de tipos de tapiceria disponibles para agregar.
+     */
+    @Override
     public void pintarVista()
     {
         System.out.print("\u000C");
@@ -36,11 +40,15 @@ public class VistaAgregarTapiceriaConsola extends Vista
         System.out.println("Selecciona tipo de tapiceria [1-3]: ");
     }
     
+    /**
+     * Metodo que recoge la seleccion de tapiceria del usuario y la agrega al almacen.
+     */
+    @Override
     public Vista manejarEntrada() {
         Scanner escaner = new Scanner(System.in);
         int opcion = escaner.nextInt();
         escaner.nextLine();
-
+ 
         if (opcion >= 1 && opcion <= 3) {            
             Tapiceria tipoSeleccionado = null;
             switch (opcion) {
@@ -54,15 +62,15 @@ public class VistaAgregarTapiceriaConsola extends Vista
                     tipoSeleccionado = Tapiceria.ALCANTARA;
                     break;
             }
-
+ 
             if (tipoSeleccionado != null) {
                 this.almacen.agregarTapiceria(tipoSeleccionado);
             }
-
+ 
             System.out.print("Nueva tapiceria agregada al almacen, pulse intro para continuar");
             escaner.nextLine();
         }
-
+ 
         return new VistaAgregarComponenteConsola(
             this.gestionTrabjadores,
             this.almacen,
@@ -70,3 +78,4 @@ public class VistaAgregarTapiceriaConsola extends Vista
         );
     }
 }
+ 

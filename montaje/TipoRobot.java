@@ -1,11 +1,7 @@
 package montaje;
 
-
 /**
- * Write a description of class TipoRobot here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Enumeracion que define los tipos de robots disponibles en la cadena de montaje.
  */
 public enum TipoRobot
 {

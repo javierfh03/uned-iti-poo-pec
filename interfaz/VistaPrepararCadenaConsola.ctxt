@@ -1,16 +1,22 @@
 #BlueJ class context
 comment0.target=VistaPrepararCadenaConsola
-comment0.text=\n\ Write\ a\ description\ of\ class\ VistaPrepararCadenaConsola\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ representa\ la\ vista\ de\ consola\ para\ asignar\ vehiculos\ a\ las\ cadenas\ de\ montaje.\n
 comment1.params=gestionTrabjadores\ almacen\ dashBoard
 comment1.target=VistaPrepararCadenaConsola(gestion.GestionTrabajadores,\ gestion.Almacen,\ gestion.DashBoard)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ la\ vista\ de\ preparar\ cadena\ con\ los\ gestores\ del\ sistema.\n
 comment2.params=
 comment2.target=void\ pintarVista()
+comment2.text=\n\ Metodo\ que\ muestra\ por\ consola\ las\ opciones\ de\ cadenas\ de\ montaje\ disponibles\ para\ asignar\ vehiculos.\n
 comment3.params=
 comment3.target=Vista\ manejarEntrada()
+comment3.text=\n\ Metodo\ que\ gestiona\ la\ entrada\ del\ usuario\ y\ ejecuta\ la\ asignacion\ del\ vehiculo\ a\ la\ cadena\ seleccionada.\n
 comment4.params=escaner
 comment4.target=void\ asignarVehiculoTurismo(java.util.Scanner)
+comment4.text=\n\ Metodo\ privado\ que\ muestra\ los\ turismos\ disponibles\ y\ asigna\ el\ seleccionado\ a\ la\ cadena\ de\ montaje\ de\ turismos.\n
 comment5.params=escaner
 comment5.target=void\ asignarVehiculoDeportivo(java.util.Scanner)
+comment5.text=\n\ Metodo\ privado\ que\ muestra\ los\ deportivos\ disponibles\ y\ asigna\ el\ seleccionado\ a\ la\ cadena\ de\ montaje\ de\ deportivos.\n
 comment6.params=escaner
 comment6.target=void\ asignarVehiculoFurgoneta(java.util.Scanner)
+comment6.text=\n\ Metodo\ privado\ que\ muestra\ las\ furgonetas\ disponibles\ y\ asigna\ la\ seleccionada\ a\ la\ cadena\ de\ montaje\ de\ furgonetas.\n
 numComments=7

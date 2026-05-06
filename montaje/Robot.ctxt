@@ -1,14 +1,19 @@
 #BlueJ class context
 comment0.target=Robot
-comment0.text=\n\ Write\ a\ description\ of\ class\ Robots\ here.\n\n\ @author\ (your\ name)\n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\n\ Clase\ que\ representa\ un\ robot\ de\ la\ cadena\ de\ montaje\ encargado\ de\ ensamblar\ un\ componente\ especifico.\n
 comment1.params=tipoRobot
 comment1.target=Robot(TipoRobot)
+comment1.text=\n\ Constructor\ de\ la\ clase\ que\ inicializa\ el\ robot\ con\ su\ tipo\ y\ sin\ operario\ asignado.\n
 comment2.params=vehiculo
 comment2.target=void\ ensamblarComponente(vehiculos.Vehiculo)
+comment2.text=\n\ Metodo\ que\ ensambla\ el\ componente\ correspondiente\ en\ el\ vehiculo,\ simulando\ el\ tiempo\ de\ dedicacion\ del\ operario.\n
 comment3.params=operarioAsignado
 comment3.target=void\ setOperario(trabajadores.Operario)
+comment3.text=\n\ Metodo\ que\ asigna\ un\ operario\ al\ robot.\n
 comment4.params=
 comment4.target=trabajadores.Operario\ extraerOperario()
+comment4.text=\n\ Metodo\ que\ extrae\ y\ retorna\ el\ operario\ asignado\ al\ robot,\ dejandolo\ libre.\n
 comment5.params=
 comment5.target=java.lang.String\ toString()
+comment5.text=\n\ Metodo\ que\ genera\ una\ representacion\ en\ texto\ del\ robot\ y\ su\ operario\ asignado.\n
 numComments=6

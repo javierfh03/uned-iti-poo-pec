@@ -1,18 +1,18 @@
 package interfaz;
-
+ 
 import java.util.Scanner;
 import gestion.GestionTrabajadores;
 import gestion.Almacen;
 import gestion.DashBoard;
-
+ 
 /**
- * Write a description of class VistaGestionAlmacenConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa la vista del menu de gestion del almacen en consola.
  */
 public class VistaGestionAlmacenConsola extends Vista
 {
+    /**
+     * Constructor de la clase que inicializa la vista de gestion del almacen con los gestores del sistema.
+     */
     public VistaGestionAlmacenConsola(
         GestionTrabajadores gestionTrabjadores, 
         Almacen almacen,
@@ -22,6 +22,10 @@ public class VistaGestionAlmacenConsola extends Vista
         super(gestionTrabjadores, almacen, dashBoard);
     }
     
+    /**
+     * Metodo que muestra por consola las opciones del menu de gestion del almacen.
+     */
+    @Override
     public void pintarVista()
     {
         System.out.print("\u000C");
@@ -39,6 +43,10 @@ public class VistaGestionAlmacenConsola extends Vista
         System.out.println("Selecciona una opcion [0-6]: ");
     }
     
+    /**
+     * Metodo que gestiona la entrada del usuario y retorna la vista correspondiente a la opcion seleccionada.
+     */
+    @Override
     public Vista manejarEntrada()
     {
         Scanner escaner = new Scanner(System.in);

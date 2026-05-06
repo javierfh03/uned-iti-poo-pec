@@ -1,12 +1,5 @@
 package interfaz;
 
-
-/**
- * Write a description of class VistaHistoricoMontajesConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
 import java.util.Map;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -17,8 +10,14 @@ import gestion.Almacen;
 import gestion.DashBoard;
 import montaje.CadenaMontaje;
 
+/**
+ * Clase que representa la vista de consola para consultar el historial de montajes por cadena.
+ */
 public class VistaHistoricoMontajesConsola extends Vista 
 {
+    /**
+     * Constructor de la clase que inicializa la vista del historico de montajes con los gestores del sistema.
+     */
     public VistaHistoricoMontajesConsola(
         GestionTrabajadores gestionTrabjadores, 
         Almacen almacen, 
@@ -28,6 +27,10 @@ public class VistaHistoricoMontajesConsola extends Vista
         super(gestionTrabjadores, almacen, dashBoard);
     }
 
+    /**
+     * Metodo que muestra por consola las opciones de cadenas de montaje cuyo historico se puede consultar.
+     */
+    @Override
     public void pintarVista() 
     {
         System.out.print("\u000C");
@@ -42,6 +45,10 @@ public class VistaHistoricoMontajesConsola extends Vista
         System.out.println("Selecciona una opcion [0-3]: ");
     }
 
+    /**
+     * Metodo que gestiona la entrada del usuario y muestra el historico de la cadena de montaje seleccionada.
+     */
+    @Override
     public Vista manejarEntrada() 
     {
         Scanner escaner = new Scanner(System.in);
@@ -81,6 +88,9 @@ public class VistaHistoricoMontajesConsola extends Vista
         return this;
     }
 
+    /**
+     * Metodo privado que muestra los registros del historico de una cadena de montaje formateados con fecha y hora.
+     */
     private void mostrarRegistros(CadenaMontaje cadena) 
     {
         Map<LocalDateTime, Vehiculo> registros = cadena.getHistoricoVehiculos().obtenerTodos();

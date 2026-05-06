@@ -1,18 +1,18 @@
 package interfaz;
-
+ 
 import java.util.Scanner;
 import gestion.GestionTrabajadores;
 import gestion.Almacen;
 import gestion.DashBoard;
-
+ 
 /**
- * Write a description of class VistaIniciarSImuladorConsola here.
- *
- * @author (your name)
- * @version (a version number or a date)
+ * Clase que representa la vista de consola para seleccionar la dificultad del simulador de montaje.
  */
 public class VistaIniciarSimuladorConsola extends Vista 
 {
+    /**
+     * Constructor de la clase que inicializa la vista de iniciar simulador con los gestores del sistema.
+     */
     public VistaIniciarSimuladorConsola(
         GestionTrabajadores gestionTrabjadores, 
         Almacen almacen, 
@@ -21,7 +21,11 @@ public class VistaIniciarSimuladorConsola extends Vista
     {
         super(gestionTrabjadores, almacen, dashBoard);
     }
-
+ 
+    /**
+     * Metodo que muestra por consola las opciones de dificultad del simulador.
+     */
+    @Override
     public void pintarVista() 
     {
         System.out.print("\u000C");
@@ -36,6 +40,10 @@ public class VistaIniciarSimuladorConsola extends Vista
         System.out.print("Selecciona dificultad [0-3]: ");
     }
     
+    /**
+     * Metodo que gestiona la entrada del usuario y retorna la vista del simulador con la dificultad seleccionada.
+     */
+    @Override
     public Vista manejarEntrada()
     {
         Scanner escaner = new Scanner(System.in);
@@ -74,3 +82,4 @@ public class VistaIniciarSimuladorConsola extends Vista
         return this;
     }
 }
+ 
